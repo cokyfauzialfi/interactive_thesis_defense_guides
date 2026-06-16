@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Defense Preparation Portal</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f766e;
+            --accent: #d97706;
+            --yt-red: #FF0000;
+            --yt-red-hover: #cc0000;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; font-weight: 700; }
+        header p { font-size: 1.1rem; opacity: 0.9; max-width: 800px; margin: 0 auto; }
+
+        nav {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .nav-tabs li {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .nav-tabs li:hover { color: var(--primary); background: #f1f5f9; }
+        .nav-tabs li.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            min-height: 60vh;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .card h3 { color: var(--primary); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .card h4 { color: var(--secondary); margin: 1.5rem 0 1rem 0; font-size: 1.1rem; }
+        .card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+        .card ul { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+        .card li { margin-bottom: 0.4rem; }
+
+        .q1 { border-top: 4px solid #8b5cf6; }
+        .q2 { border-top: 4px solid #3b82f6; }
+        .q3 { border-top: 4px solid #10b981; }
+        .q4 { border-top: 4px solid #f59e0b; }
+
+        .table-container { overflow-x: auto; margin-top: 1.5rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th { background: var(--primary); color: white; font-weight: 600; }
+        tr:hover { background: #f8fafc; }
+        tr:last-child td { border-bottom: none; }
+
+        details.lesson {
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: background 0.2s;
+        }
+        details.lesson[open] {
+            background: #ffffff;
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow);
+        }
+        details.lesson summary {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        details.lesson summary::-webkit-details-marker { display: none; }
+        details.lesson summary::after { content: '+'; font-size: 1.25rem; color: var(--primary); font-weight: 300; }
+        details.lesson[open] summary::after { content: '−'; }
+        details.lesson[open] summary { border-bottom: 1px solid var(--border); color: var(--primary); }
+        
+        .lesson-content { 
+            padding: 1.25rem 1.5rem; 
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        .lesson-content strong { color: var(--primary); display: block; margin-bottom: 0.25rem; }
+        .lesson-content .how-they-did { 
+            margin-top: 1rem; 
+            padding-top: 1rem; 
+            border-top: 1px dashed var(--border); 
+            color: var(--text-light);
+        }
+        .lesson-content .how-they-did strong { color: var(--secondary); }
+
+        .yt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--yt-red);
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 2px 4px rgba(255, 0, 0, 0.2);
+        }
+        .yt-btn:hover {
+            background: var(--yt-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 0, 0, 0.3);
+        }
+        .yt-btn::before { content: '▶'; font-size: 0.75rem; }
+
+        .case-tabs { 
+            display: flex; 
+            gap: 0.5rem; 
+            margin-bottom: 1.5rem; 
+            flex-wrap: wrap; 
+        }
+        .case-btn {
+            padding: 0.6rem 1.2rem; 
+            border: 1px solid var(--border); 
+            background: white;
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            color: var(--text-light);
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .case-btn:hover { background: #f1f5f9; color: var(--primary); }
+        .case-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .case-content { display: none; }
+        .case-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+        .principle-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            text-align: center;
+        }
+        .principle-card h3 { justify-content: center; font-size: 1.2rem; }
+        .principle-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+
+        .combo-card {
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            background: #f8fafc;
+        }
+        .combo-card h4 { margin: 0 0 0.5rem 0; color: var(--primary); font-size: 1.05rem; }
+        .combo-card p { margin: 0; color: var(--text-light); font-size: 0.95rem; }
+
+        .step-card {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        footer {
+            text-align: center; padding: 2rem; color: var(--text-light);
+            border-top: 1px solid var(--border); margin-top: 3rem; font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs { justify-content: flex-start; padding: 0 0.5rem; }
+            header h1 { font-size: 1.5rem; }
+            .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            th, td { padding: 0.75rem; font-size: 0.9rem; }
+            .yt-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎓 Thesis Defense Preparation Portal</h1>
+    <p>An interactive dashboard synthesizing insights from 10 successful defenses, the 4-Quadrant Preparation Matrix, and common viva blunders.</p>
+</header>
+
+<nav>
+    <ul class="nav-tabs">
+        <li class="active" onclick="openTab(event, 'quadrants')">4-Quadrant Matrix</li>
+        <li onclick="openTab(event, 'casestudies')">Case Studies (10)</li>
+        <li onclick="openTab(event, 'synthesis')">Synthesis & Principles</li>
+        <li onclick="openTab(event, 'blunders')">12 Common Blunders</li>
+        <li onclick="openTab(event, 'actionplan')">Action Plan</li>
+        <li onclick="openTab(event, 'about')">About</li>
+    </ul>
+</nav>
+
+<main>
+    <!-- TAB 1: 4 Quadrants -->
+    <section id="quadrants" class="tab-content active">
+        <h2 style="margin-bottom: 0.5rem; color: var(--primary);">Four Quadrants of Viva Preparation</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-light);">An interactive dashboard for doctoral candidates. Explore the dimensions of preparation (BEFORE) and performance (DURING).</p>
+        
+        <div class="grid-4">
+            <div class="card q1">
+                <h3>🧠 Q1: Psychological Positioning</h3>
+                <p><strong>The "Inner Game" Preparation</strong></p>
+                <ul style="margin-left: 1.2rem; margin-bottom: 1rem;">
+                    <li>Scholar's Manifesto</li>
+                    <li>Identity reframing</li>
+                    <li>Confidence building</li>
+                </ul>
+                <p style="font-style: italic; color: var(--primary); font-weight: 600; margin-top: 1rem;">🎯 "Who am I choosing to be in that room?"</p>
+            </div>
+            <div class="card q2">
+                <h3>🌐 Q2: Relational Anticipation</h3>
+                <p><strong>The "Strategic Empathy" Prep</strong></p>
+                <ul style="margin-left: 1.2rem; margin-bottom: 1rem;">
+                    <li>Examiner mapping</li>
+                    <li>Disciplinary translation</li>
+                    <li>Strategic citation prep</li>
+                </ul>
+                <p style="font-style: italic; color: var(--primary); font-weight: 600; margin-top: 1rem;">🎯 "How will I make my work legible to these scholars?"</p>
+            </div>
+            <div class="card q3">
+                <h3>⚡ Q3: Embodied Presence</h3>
+                <p><strong>Real-Time Self-Regulation</strong></p>
+                <ul style="margin-left: 1.2rem; margin-bottom: 1rem;">
+                    <li>Voice & tempo control</li>
+                    <li>Body language awareness</li>
+                    <li>Breath & pause mastery</li>
+                </ul>
+                <p style="font-style: italic; color: var(--primary); font-weight: 600; margin-top: 1rem;">🎯 "How does my body communicate authority right now?"</p>
+            </div>
+            <div class="card q4">
+                <h3>🤝 Q4: Interactive Dynamics</h3>
+                <p><strong>The Scholarly Exchange</strong></p>
+                <ul style="margin-left: 1.2rem; margin-bottom: 1rem;">
+                    <li>Real-time dialogue</li>
+                    <li>Intellectual generosity</li>
+                    <li>Collaborative thinking</li>
+                </ul>
+                <p style="font-style: italic; color: var(--primary); font-weight: 600; margin-top: 1rem;">🎯 "How am I co-creating a scholarly conversation?"</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h3>🔗 Quadrant Combinations: The Synergy of Preparation</h3>
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div class="combo-card" style="border-left-color: var(--primary);">
+                    <h4>Q1 + Q2 = Confident Preparation</h4>
+                    <p>You know who you are and who your audience is.</p>
+                </div>
+                <div class="combo-card" style="border-left-color: var(--secondary);">
+                    <h4>Q3 + Q4 = Authentic Performance</h4>
+                    <p>You embody authority and engage collaboratively.</p>
+                </div>
+                <div class="combo-card" style="border-left-color: #8b5cf6;">
+                    <h4>Q1 + Q3 = Scholarly Identity</h4>
+                    <p>Internal coherence: consistent before & during.</p>
+                </div>
+                <div class="combo-card" style="border-left-color: var(--accent);">
+                    <h4>Q2 + Q4 = Relational Intelligence</h4>
+                    <p>External effectiveness: anticipating & responding.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h3>⚠️ Common Imbalances & Corrections</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Imbalance</th><th>Symptom</th><th>Correction</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Over-index Q1+Q2</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">(All prep, no presence)</span></td>
+                            <td>Robotic delivery; Can't adapt to unexpected Qs.</td>
+                            <td>Practice improvisation; mock vivas with curveballs.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over-index Q3+Q4</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">(All presence, no prep)</span></td>
+                            <td>Confident but thin; Weak substantive answers.</td>
+                            <td>Return to thesis core; prepare 5 non-negotiable points.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strong Q1+Q3, weak Q2+Q4</strong></td>
+                            <td>Tone-deaf; Self-assured but ignores examiner cues.</td>
+                            <td>Study examiners' work; practice translation phrases.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strong Q2+Q4, weak Q1+Q3</strong></td>
+                            <td>Lacks authority; Relational but not commanding.</td>
+                            <td>Write & rehearse Scholar's Manifesto; work on voice/tempo.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: Case Studies -->
+    <section id="casestudies" class="tab-content">
+        <h2 style="margin-bottom: 1rem; color: var(--primary);">Insights from Successful Defenses</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--text-light);">Select a candidate below. Click the red button to watch their defense, and expand the accordions to read every detailed lesson.</p>
+        
+        <div class="case-tabs">
+            <button class="case-btn active" onclick="openCase(event, 'chen')">Chen Peng (OR)</button>
+            <button class="case-btn" onclick="openCase(event, 'amrita')">Amrita (Physics)</button>
+            <button class="case-btn" onclick="openCase(event, 'beth')">Beth Karlin (Energy)</button>
+            <button class="case-btn" onclick="openCase(event, 'lucy')">Lucy Lai (Neuro)</button>
+            <button class="case-btn" onclick="openCase(event, 'frank')">Frank van Caspel (Phil)</button>
+            <button class="case-btn" onclick="openCase(event, 'jenard')">Jenard Moore (Qual)</button>
+            <button class="case-btn" onclick="openCase(event, 'meredith')">Meredith Thomas (Quant)</button>
+            <button class="case-btn" onclick="openCase(event, 'maryna')">Maryna Averkyna (Model)</button>
+            <button class="case-btn" onclick="openCase(event, 'natasha')">Natasha Jaques (AI)</button>
+            <button class="case-btn" onclick="openCase(event, 'nate')">Nate Veldt (Comp Sci)</button>
+        </div>
+
+        <!-- Chen Peng -->
+        <div id="chen" class="case-content active">
+            <div class="card">
+                <h3>Key Strategies: Chen Peng (Dual-Channel Sourcing)</h3>
+                <p>Focus: Managing industry collaborations (Intel), translating mathematical models into managerial insights, and presenting to mixed audiences.</p>
+                <a href="https://youtu.be/2ObdUqabzWw?si=tchvfTblj9d4xV65s" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. Opening with Disarming Honesty</summary><div class="lesson-content"><strong>The Lesson:</strong> Opening a highly technical defense with genuine humor or self-awareness lowers the audience's defenses and creates goodwill before the mathematics arrives. The key is that the humor must be immediately followed by a clear, substantive statement of what the research is about.<div class="how-they-did"><strong>How Chen Did It:</strong> He opened with a self-aware joke about asking the audience to give up an hour for a technical seminar, establishing confidence and an informal, collaborative tone. He then immediately transitioned to a clear, substantive statement of his dissertation's scope.</div></div></details>
+                <details class="lesson"><summary>2. Industrial Motivation: Stakes Before Models</summary><div class="lesson-content"><strong>The Lesson:</strong> In operations research, the instinct is to begin with the model. The correct approach is to begin with the problem in its most concrete, financially meaningful form. An audience that understands the financial waste will care about the model designed to address it.<div class="how-they-did"><strong>How Chen Did It:</strong> Before a single equation, he established that Intel spent $5.3 billion annually on equipment, and their existing strategy resulted in $2 billion in overspending across seven technology generations. He visualized this excess capacity, making the stakes visceral before introducing the dual-mode procurement strategy.</div></div></details>
+                <details class="lesson"><summary>3. The "Win-Win" Framing</summary><div class="lesson-content"><strong>The Lesson:</strong> In applied OR with an industrial partner, research that optimizes solely for one party's objective is practically limited. Research that demonstrates awareness of the entire system's incentives and designs mechanisms viable for all parties is both more intellectually sophisticated and more likely to be implemented.<div class="how-they-did"><strong>How Chen Did It:</strong> He explicitly designed a system that protected equipment suppliers by introducing a capacity reservation stage (an option contract) to guarantee upfront profit, framing the dual-mode strategy not just as a benefit to Intel, but as a long-term win-win solution for the entire supply relationship.</div></div></details>
+                <details class="lesson"><summary>4. Negative Structural Results as Contributions</summary><div class="lesson-content"><strong>The Lesson:</strong> A theoretical result that shows a standard approach does not work is a genuine contribution, not a failure. Present it as such. It establishes a new boundary in the theoretical landscape and motivates subsequent methodology.<div class="how-they-did"><strong>How Chen Did It:</strong> He disclosed that the classical optimality of a base-stock policy does not hold for his dual-source capacity expansion problem with backorders. Instead of hiding this, he used it to prove the problem class is fundamentally more complex, justifying his pivot to a heuristic solution.</div></div></details>
+                <details class="lesson"><summary>5. Deliberate Simplification Strategy</summary><div class="lesson-content"><strong>The Lesson:</strong> The choice of what to analyze theoretically and what to address heuristically is a research design decision that should be made explicitly and defended. Present your scope choices as deliberate decisions driven by methodological reasoning, not as concessions driven by difficulty.<div class="how-they-did"><strong>How Chen Did It:</strong> He explicitly chose the simplest possible special case (0-1 consecutive lead times) for theoretical analysis, stating his logic: "If for the simplest possible scenario we still cannot identify a nicely-behaved policy, then just forget about the general case."</div></div></details>
+                <details class="lesson"><summary>6. Matching Model to Decision Hierarchy</summary><div class="lesson-content"><strong>The Lesson:</strong> In applied OR, the architecture of a solution method should reflect the architecture of the decision-making process it supports. A model disconnected from how decisions are actually made in practice will produce outputs that practitioners cannot use.<div class="how-they-did"><strong>How Chen Did It:</strong> He introduced a three-layer hierarchical heuristic (Strategic contract selection → Reservation layer → Operational ordering layer) that mapped perfectly onto Intel's actual procurement timeline and decision-making structure, making it interpretable and implementable.</div></div></details>
+                <details class="lesson"><summary>7. Explaining Algorithms via Worked Examples</summary><div class="lesson-content"><strong>The Lesson:</strong> For algorithms involving sequential decision-making under evolving information, the most effective explanation is a worked example that traces through the algorithm period by period. The formal algorithm should follow the example, not precede it.<div class="how-they-did"><strong>How Chen Did It:</strong> He explained the rolling horizon execution algorithm using a specific six-period narrative, walking through what information is available, what decision is made, and what is committed versus held in reserve at each step, making the "receding horizon" logic highly accessible.</div></div></details>
+                <details class="lesson"><summary>8. Translating Math to Managerial Insight</summary><div class="lesson-content"><strong>The Lesson:</strong> In management science, the transition from mathematical results to managerial insight is not automatic. It requires explicitly identifying which parameter relationships have non-obvious implications for practice and situating them in the context of real decisions.<div class="how-they-did"><strong>How Chen Did It:</strong> He used comparative statics to show that a 99% service level yields almost $200 million less profit than a 95% service level. He converted a model output into a direct challenge to a common managerial assumption, proposing that quantifying this tradeoff was itself a contribution.</div></div></details>
+                <details class="lesson"><summary>9. External Validation as Strongest Evidence</summary><div class="lesson-content"><strong>The Lesson:</strong> If your research has been implemented in industry and the partner has documented the results, this evidence should be presented prominently. A letter from a senior executive confirming implementation and savings is worth more than any sensitivity analysis.<div class="how-they-did"><strong>How Chen Did It:</strong> He presented a paragraph from a letter written by an Intel Vice President confirming that the dual procurement approach was being used as a strategic lever at Intel, with estimated annual savings exceeding hundreds of millions of dollars.</div></div></details>
+                <details class="lesson"><summary>10. Transitioning Between Problems</summary><div class="lesson-content"><strong>The Lesson:</strong> In a multi-study dissertation, transitions between major problems require a brief, deliberate acknowledgment that the topic is changing, followed immediately by re-establishing why the new problem matters. Treat each major problem as needing its own short motivational sequence.<div class="how-they-did"><strong>How Chen Did It:</strong> Moving from the Intel equipment problem to the iron ore commodity problem, he simply said, "Now let's switch gears and talk about the selling problem." He immediately re-established motivation with the $88 billion market size and oligopoly structure before introducing the new model.</div></div></details>
+                <details class="lesson"><summary>11. Justifying Model Complexity</summary><div class="lesson-content"><strong>The Lesson:</strong> When your model is more complex than existing models, justify the complexity by showing that the additional features capture something economically or practically real that simpler models miss. Complexity that reflects reality is a feature; complexity for its own sake is not.<div class="how-they-did"><strong>How Chen Did It:</strong> He disposed of an open spot market formulation (price taker) as "not that interesting" and justified the closed spot market model by pointing to the iron ore oligopoly: when three suppliers control two-thirds of global supply, the price-taking assumption is indefensible.</div></div></details>
+                <details class="lesson"><summary>12. Capturing Behavior with a Single Parameter</summary><div class="lesson-content"><strong>The Lesson:</strong> When modeling systems with multiple possible behavioral responses, a single parameter that spans the relevant behavioral range is often more useful than separate models. It simplifies the analysis while enriching the interpretation.<div class="how-they-did"><strong>How Chen Did It:</strong> He introduced the Omega parameter to capture the effect of a large supplier's allocation on others: Omega > 1 denotes emulation (local suppliers increase quantity), while Omega < 1 implies resource competition. This single parameter elegantly spanned complementarity and substitution.</div></div></details>
+                <details class="lesson"><summary>13. Preemptive Justification</summary><div class="lesson-content"><strong>The Lesson:</strong> The best preparation for committee questions is to read your own thesis as a skeptical examiner would. Identify every place where a reasonable reader might ask "why did you do it this way?" and either address those questions in the presentation or prepare fluent answers.<div class="how-they-did"><strong>How Chen Did It:</strong> He systematically addressed likely objections within the presentation itself, demonstrating that he had already stress-tested his own methodological choices.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Chen Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening</strong></td><td>Self-aware humour; immediate transition to clear scope statement</td><td>Humour earns goodwill; the scope statement cashes it in</td></tr>
+                            <tr><td><strong>Industrial motivation</strong></td><td>$2 billion waste quantified before any model</td><td>Make financial stakes concrete before introducing mathematics</td></tr>
+                            <tr><td><strong>Win-win framing</strong></td><td>Designed for bilateral benefit; named this explicitly</td><td>Mechanisms viable for all parties are more likely to be implemented</td></tr>
+                            <tr><td><strong>Negative structural result</strong></td><td>Showed base-stock policy fails; used this to justify heuristic pivot</td><td>A result that closes a direction is a contribution</td></tr>
+                            <tr><td><strong>Simple case first</strong></td><td>Tested the simplest possible scenario as a diagnostic</td><td>If the simple case fails, the general case is hopeless</td></tr>
+                            <tr><td><strong>Three-layer heuristic</strong></td><td>Architecture matched Intel's actual decision hierarchy</td><td>Solution architecture should reflect real decision-making structure</td></tr>
+                            <tr><td><strong>Rolling horizon</strong></td><td>Walked through six-period example period by period</td><td>Sequential algorithms are best explained through worked examples</td></tr>
+                            <tr><td><strong>Comparative statics</strong></td><td>Translated parameter relationships into managerial insights</td><td>Theory becomes advice through explicit managerial translation</td></tr>
+                            <tr><td><strong>Industrial letter</strong></td><td>Presented VP letter confirming implementation and savings</td><td>Industry implementation evidence is the strongest possible validation</td></tr>
+                            <tr><td><strong>Problem transition</strong></td><td>Brief gear-shift + immediate re-motivation</td><td>Each major problem needs its own motivational sequence</td></tr>
+                            <tr><td><strong>Open vs. closed market</strong></td><td>Disposed of simpler model as "not interesting"; justified richer model</td><td>Complexity that reflects economic reality is a feature</td></tr>
+                            <tr><td><strong>Emulation parameter</strong></td><td>Used single parameter (Omega) to span emulation and competition</td><td>Span behavioural ranges with elegant, unified parameters</td></tr>
+                            <tr><td><strong>Preemptive justification</strong></td><td>Addressed likely objections within the presentation</td><td>Reading your thesis as a skeptic is the best exam preparation</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amrita -->
+        <div id="amrita" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Amrita (Hypersonic Plasma Flows)</h3>
+                <p>Focus: Simulating complex multi-physics problems and demonstrating scientific maturity under pressure.</p>
+                <a href="https://youtu.be/0tKGvcV3JVw?si=pofsgMKtI56qrb2s" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. Setting the Stage: Know Your Audience</summary><div class="lesson-content"><strong>The Lesson:</strong> Begin your defense by answering the question your examiners haven't yet asked — why should anyone care? Bridge your narrow technical contribution to a broader human or scientific need.<div class="how-they-did"><strong>How Amrita Did It:</strong> She contextualized highly technical work (hypersonic plasma flows) in everyday relevance: astronauts returning from the ISS, space tourism, and planetary exploration. She didn't assume everyone on her committee was a domain specialist.</div></div></details>
+                <details class="lesson"><summary>2. Honest Framing of the Problem Space</summary><div class="lesson-content"><strong>The Lesson:</strong> Examiners respect candidates who demonstrate mastery of the prior art, not just their own work. Show the gap before showing your solution. Don't oversell or undersell the existing literature.<div class="how-they-did"><strong>How Amrita Did It:</strong> She clearly articulated existing approaches (DPLR at NASA Ames, LAURA at NASA Langley), their limitations, and positioned her contribution by highlighting the 3× uncertainty in heat flux predictions seen in the Stardust capsule simulation.</div></div></details>
+                <details class="lesson"><summary>3. Owning the Complexity Without Being Overwhelmed</summary><div class="lesson-content"><strong>The Lesson:</strong> Acknowledge the full complexity of your problem early. It demonstrates intellectual honesty and makes your solutions look more impressive, not less. Pretending otherwise damages credibility.<div class="how-they-did"><strong>How Amrita Did It:</strong> She enumerated numerical challenges clearly and without panic: large system of equations, stiffness from inter-species interactions, very small Mach numbers for electrons, and wide variation in time scales. She then systematically explained how she addressed each.</div></div></details>
+                <details class="lesson"><summary>4. Validation Strategy Was Central, Not an Afterthought</summary><div class="lesson-content"><strong>The Lesson:</strong> Build your verification and validation (V&V) strategy as a narrative arc, not a checklist. Each test case should answer a specific scientific question. Examiners want to know you've interrogated your results.<div class="how-they-did"><strong>How Amrita Did It:</strong> She ran three carefully chosen test cases targeting different aspects: heat transfer (validating viscous terms), normal shock at Mach 15 (validating charge separation), and drag augmentation (validating Lorentz force). Each was sourced from published NASA and university data.</div></div></details>
+                <details class="lesson"><summary>5. Handling the Jacobian Problem: Deep Ownership</summary><div class="lesson-content"><strong>The Lesson:</strong> Be prepared to speak with granular honesty about the hardest parts of your work. A polished-sounding non-answer is a red flag. A messy-but-true answer builds trust.<div class="how-they-did"><strong>How Amrita Did It:</strong> When asked about the most difficult challenge, she spoke candidly about spending months getting the Jacobian of the source terms right — selecting terms for diagonal dominance, doing it analytically by hand, and cross-checking with finite differencing in 3D.</div></div></details>
+                <details class="lesson"><summary>6. Responding to Questions Under Pressure</summary><div class="lesson-content"><strong>The Lesson:</strong> Partial honesty beats overreach. Don't panic when challenged; reframe it as a legitimate design decision with acknowledged trade-offs. Don't be defensive when the committee is curious.<div class="how-they-did"><strong>How Amrita Did It:</strong> She carefully explained the difference between thermal and bulk flow speed for electrons. When asked about comparing with existing codes, she was honest that as a foreign national she couldn't access them, but indicated her collaborator was already doing that work.</div></div></details>
+                <details class="lesson"><summary>7. Scope Boundaries Were Stated Clearly</summary><div class="lesson-content"><strong>The Lesson:</strong> Defining the scope boundaries of your thesis is not weakness — it is precision. Know exactly what your thesis claims and what it does not. Examiners will push on boundary cases to test this self-awareness.<div class="how-they-did"><strong>How Amrita Did It:</strong> She was explicit about what her implementation did not cover: monatomic gases only (not diatomic), laminar flows only (turbulence modeling is future work), and steady-state for most cases (time-accurate possible but not fully explored).</div></div></details>
+                <details class="lesson"><summary>8. Future Work Was Specific and Credible</summary><div class="lesson-content"><strong>The Lesson:</strong> Future work should read as a natural outgrowth of your thesis, not a list of things you wished you had done. It signals that you understand your field's trajectory.<div class="how-they-did"><strong>How Amrita Did It:</strong> Her future directions were not vague. She named specific extensions already in progress: diatomic gases (by a named student), turbulence modeling integration, coupling with a particle solver for non-continuum regimes, and full comparison with the drift-diffusion approach.</div></div></details>
+                <details class="lesson"><summary>9. Acknowledging Collaborators Generously</summary><div class="lesson-content"><strong>The Lesson:</strong> The acknowledgment section demonstrates professional maturity and intellectual generosity. A candidate who gives credit freely tends to be perceived as secure and collaborative.<div class="how-they-did"><strong>How Amrita Did It:</strong> Her acknowledgments were detailed and personal. She named her advisor's specific contributions, thanked a committee member for the class that first introduced her to plasma physics, noted which students had read her papers, and acknowledged family members by role.</div></div></details>
+                <details class="lesson"><summary>10. Tone: Confident but Not Arrogant</summary><div class="lesson-content"><strong>The Lesson:</strong> The defense is not a performance of certainty — it is a demonstration of scientific maturity. Examiners are watching whether you think like a researcher: carefully, honestly, and with awareness of uncertainty.<div class="how-they-did"><strong>How Amrita Did It:</strong> She was direct and technically precise without being dismissive. She corrected her own statements mid-sentence when needed ("sorry — let me go back"), acknowledged limitations proactively, and kept her language plain even when the physics was dense.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Amrita Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening</strong></td><td>Contextualized to broad audience</td><td>Make relevance clear early</td></tr>
+                            <tr><td><strong>Literature</strong></td><td>Identified specific gaps and named prior codes</td><td>Show mastery of prior art</td></tr>
+                            <tr><td><strong>Problem framing</strong></td><td>Named all numerical challenges explicitly</td><td>Complexity + solution = credibility</td></tr>
+                            <tr><td><strong>V & V</strong></td><td>Three targeted, published test cases</td><td>Validation must answer specific questions</td></tr>
+                            <tr><td><strong>Hard questions</strong></td><td>Honest about months spent on Jacobian</td><td>Deep ownership beats polished vagueness</td></tr>
+                            <tr><td><strong>Limitations</strong></td><td>Named them clearly and early</td><td>Precision, not weakness</td></tr>
+                            <tr><td><strong>Future work</strong></td><td>Specific, named, already in progress</td><td>Position your work for what comes next</td></tr>
+                            <tr><td><strong>Q&A</strong></td><td>Partial answers given honestly</td><td>Honesty > overreach</td></tr>
+                            <tr><td><strong>Tone</strong></td><td>Corrected herself, stayed calm</td><td>Maturity over performance</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beth Karlin -->
+        <div id="beth" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Beth Karlin (Residential Energy Feedback)</h3>
+                <p>Focus: Defending multi-study dissertations, managing scope, handling conceptual critiques, and demonstrating intellectual maturity.</p>
+                <a href="https://youtu.be/w7PZsQmOg7A?si=1OeI1Q38-jgOCjHs" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. Opening with Personal Motivation</summary><div class="lesson-content"><strong>The Lesson:</strong> Your opening sets the intellectual and emotional frame. Committees respond to candidates who can articulate why they care, not just what they found. Authenticity builds goodwill that carries through even the most critical questions.<div class="how-they-did"><strong>How Beth Did It:</strong> She began with the three underlying ideas that drew her to the PhD, acknowledging the personal cost of quitting her job as a high school activities director to pursue this work before pivoting to the formal research.</div></div></details>
+                <details class="lesson"><summary>2. Managing Scope Proactively</summary><div class="lesson-content"><strong>The Lesson:</strong> Actively managing scope in your opening is not a weakness; it is evidence of judgment. Examiners appreciate a candidate who can distinguish the essential from the peripheral in a multi-study dissertation.<div class="how-they-did"><strong>How Beth Did It:</strong> She was upfront that she wouldn't go into excruciating detail on every study, signaling what she would cover and inviting questions while honestly noting she might not address every detail of her 200+ page document.</div></div></details>
+                <details class="lesson"><summary>3. Using Analogies Strategically</summary><div class="lesson-content"><strong>The Lesson:</strong> A well-chosen analogy demonstrates your ability to communicate complex ideas. However, if you use one drawn from literature, know its provenance to maintain credibility.<div class="how-they-did"><strong>How Beth Did It:</strong> She used the grocery store analogy (comparing a supermarket receipt to a monthly energy bill) to make the opacity of energy feedback visceral, crediting Kempton and Lean (1984) and explaining why she loved it.</div></div></details>
+                <details class="lesson"><summary>4. Situating Contribution in a Specific Gap</summary><div class="lesson-content"><strong>The Lesson:</strong> "This hasn't been done before" is rarely sufficient. You must explain why the gap matters and exactly how your work fills it by mapping it to a demonstrable absence in the literature.<div class="how-they-did"><strong>How Beth Did It:</strong> She identified four precise missing elements (no meta-analysis, non-exhaustive taxonomies, lack of naturalistic studies, no psychometric instruments) and mapped each of her four studies to one specific gap.</div></div></details>
+                <details class="lesson"><summary>5. Handling Critical Feedback with Grace</summary><div class="lesson-content"><strong>The Lesson:</strong> For methodological concerns, propose concrete remediation. For conceptual challenges, find the intellectual substance and engage it as a conversation partner rather than a threat.<div class="how-they-did"><strong>How Beth Did It:</strong> When challenged on HVAC inclusion, she explained her rationale and committed to rerunning the analysis. When challenged on sociocultural scope, she didn't get defensive; she spontaneously articulated a compelling theoretical framing that the committee loved.</div></div></details>
+                <details class="lesson"><summary>6. Knowing What Isn't in the Thesis Yet</summary><div class="lesson-content"><strong>The Lesson:</strong> Being able to articulate insights that extend your written work signals a researcher who has grown beyond their own document. This is seen as a strength, not a gap in the writing.<div class="how-they-did"><strong>How Beth Did It:</strong> She acknowledged addressing pre-behavioral interventions in her empirical work but not explicitly in the discussion chapters, and engaged thoughtfully with a "zero-net life" concept she had developed in consulting work.</div></div></details>
+                <details class="lesson"><summary>7. Connecting Future Work to Real-World Dynamics</summary><div class="lesson-content"><strong>The Lesson:</strong> Situating your next steps within live policy, industry, and technological developments demonstrates that your research is connected to the world outside the university.<div class="how-they-did"><strong>How Beth Did It:</strong> She grounded her future directions in actual field dynamics: Google discontinuing Power Meter and acquiring Nest, the White House Green Button initiative, and the $4 billion smart grid stimulus allocation.</div></div></details>
+                <details class="lesson"><summary>8. Responding to Non-Specialist Questions</summary><div class="lesson-content"><strong>The Lesson:</strong> Non-specialists often ask questions that probe the real-world utility of your work. Prepare brief, accessible answers that connect your framework to practical application.<div class="how-they-did"><strong>How Beth Did It:</strong> When asked by a sustainability advocate about high-impact vs. low-impact conservation choices, she validated the concern, linked it to her framework on feedback granularity, and honestly bounded her scope.</div></div></details>
+                <details class="lesson"><summary>9. Visible Thinking Across the Defense</summary><div class="lesson-content"><strong>The Lesson:</strong> The viva is a thinking exercise. Show your reasoning and use phrases like "that connects to..." to demonstrate that you can synthesise new input in the moment.<div class="how-they-did"><strong>How Beth Did It:</strong> She reasoned through new directions publicly, building on committee input in real time (e.g., the battery-warning analogy) rather than just passively receiving or deflecting the feedback.</div></div></details>
+                <details class="lesson"><summary>10. Tone and Room Presence</summary><div class="lesson-content"><strong>The Lesson:</strong> Appropriate warmth, self-awareness, and occasional lightness make a dense examination more bearable. Humanity and rigor are not in conflict.<div class="how-they-did"><strong>How Beth Did It:</strong> She warmly acknowledged her collaborators and was appropriately humorous (e.g., "Swiss army knife of public policy"), humanizing a dense technical presentation without trivializing the science.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Beth Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening</strong></td><td>Led with personal motivation and intellectual journey</td><td>Authenticity builds goodwill early</td></tr>
+                            <tr><td><strong>Scope management</strong></td><td>Named explicitly what she would and wouldn't cover</td><td>Judgment about scope is itself a finding</td></tr>
+                            <tr><td><strong>Analogies</strong></td><td>Used the grocery receipt analogy with attribution</td><td>Know the source of every metaphor you use</td></tr>
+                            <tr><td><strong>Contribution framing</strong></td><td>Mapped each study to a named, specific gap</td><td>"No one has done this" needs to be precise</td></tr>
+                            <tr><td><strong>Methodological critique</strong></td><td>Acknowledged, explained rationale, proposed rerun</td><td>Concrete remediation beats defensiveness</td></tr>
+                            <tr><td><strong>Conceptual critique</strong></td><td>Found the intellectual substance and built on it live</td><td>The hardest questions are often the most generative</td></tr>
+                            <tr><td><strong>Gaps in the writing</strong></td><td>Distinguished what she knows from what made it in</td><td>Growing beyond your own thesis is a strength</td></tr>
+                            <tr><td><strong>Future work</strong></td><td>Grounded in live policy and industry movements</td><td>Demonstrate momentum, not just more research</td></tr>
+                            <tr><td><strong>Audience questions</strong></td><td>Validated, linked to framework, bounded scope honestly</td><td>Real-world utility questions deserve real answers</td></tr>
+                            <tr><td><strong>Visible thinking</strong></td><td>Reasoned aloud, built on committee input in real time</td><td>Show the machinery of your thinking</td></tr>
+                            <tr><td><strong>Room presence</strong></td><td>Warm, occasionally humorous, intellectually serious</td><td>Humanity and rigor are not in conflict</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lucy Lai -->
+        <div id="lucy" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Lucy Lai (Computational Neuroscience)</h3>
+                <p>Focus: Translating formal mathematical models into accessible human arguments and structuring multi-level research.</p>
+                <a href="https://youtu.be/MgsoEfEX2Wg?si=hkUYjazLQ2SNFOG9F" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. The Sustained Analogy</summary><div class="lesson-content"><strong>The Lesson:</strong> A single well-chosen analogy that can be extended across the entire presentation is worth more than ten separate explanations. The test of a good analogy is not whether it is clever, but whether it can be scaled to handle increasing complexity without breaking.<div class="how-they-did"><strong>How Lucy Did It:</strong> She used a dinner party analogy (a host deciding what to cook for friends with different preferences) to explain policy, policy complexity, the efficiency-flexibility tradeoff, time pressure, and neural findings. It held naturally through reinforcement learning, information theory, lesion experiments, and real-world policy applications.</div></div></details>
+                <details class="lesson"><summary>2. Structuring Around Questions, Not Chapters</summary><div class="lesson-content"><strong>The Lesson:</strong> Structuring your defense around questions rather than chapters changes the intellectual register. Chapters are administrative units; questions are scientific units. Show how each study was necessitated by the questions raised by the previous one.<div class="how-they-did"><strong>How Lucy Did It:</strong> She organized around three explicit questions: 1) How does a limit on memory resources affect decision-making? (Theory) 2) How are people's choices shaped by limited memory resources? (Behaviour) 3) How does the brain support behaviour that is both efficient and flexible? (Neuroscience). Each question built logically on the previous one.</div></div></details>
+                <details class="lesson"><summary>3. Translating Mathematics into Plain Language</summary><div class="lesson-content"><strong>The Lesson:</strong> Mathematical and formal content should never be presented as self-explanatory to a mixed audience. The discipline of translating an equation into a sentence that is both accurate and plain is genuinely hard. If you cannot translate your core equation into plain sentences, you may not yet understand it well enough.<div class="how-they-did"><strong>How Lucy Did It:</strong> She presented her formal optimization equation and explicitly said, "Before this equation scares you, I'm going to provide a translation." She translated it as striking a balance between the most rewarding action and repeating a frequently chosen action, then immediately made it concrete using the dinner party analogy.</div></div></details>
+                <details class="lesson"><summary>4. Making Model Predictions Testable and Named</summary><div class="lesson-content"><strong>The Lesson:</strong> The most effective defense against the criticism that computational work is unfalsifiable or post-hoc is to state your predictions before showing your data, in terms specific enough that failure was genuinely possible. This demonstrates that your data could have surprised you.<div class="how-they-did"><strong>How Lucy Did It:</strong> Before presenting behavioral results, she named her model's three predictions explicitly: choices biased by frequent actions, choices biased by frequent states, and choice biases increasing under time pressure/cognitive load. She then presented the experimental tests of each prediction in turn.</div></div></details>
+                <details class="lesson"><summary>5. Moving Across Levels of Analysis</summary><div class="lesson-content"><strong>The Lesson:</strong> If your dissertation works across multiple levels of analysis (theoretical, empirical, mechanistic), make the connections between levels explicit and repeated. The risk in multi-level work is that each level feels self-contained, leaving the audience to do the integrative work themselves.<div class="how-they-did"><strong>How Lucy Did It:</strong> She worked at computational, algorithmic, and implementational levels. The rat piano task section moved from prediction to experimental test to video evidence, making the DMS findings viscerally comprehensible. She consistently circled back to the policy compression framework as the unifying thread across all three levels.</div></div></details>
+                <details class="lesson"><summary>6. Future Directions That Open the Argument</summary><div class="lesson-content"><strong>The Lesson:</strong> The most compelling future directions show your research has generated new questions, not just answered old ones. Listing limitations as future directions is the weakest version; showing your findings opened a conceptual space for new research is the strongest.<div class="how-they-did"><strong>How Lucy Did It:</strong> She distinguished policy complexity, computational complexity, and sample complexity, showing they are mathematically related. She connected this to psychiatric applications (e.g., schizophrenia or Parkinson's), demonstrating that her framework opened a conceptual space that enabled clinical research not previously possible.</div></div></details>
+                <details class="lesson"><summary>7. Handling Personal Adversity</summary><div class="lesson-content"><strong>The Lesson:</strong> There is an important difference between context and excuse. The placement of personal adversity in a defense signals which register you are using. Name genuine difficulty in acknowledgments, not in the scientific argument, so the science stands on its own evidence.<div class="how-they-did"><strong>How Lucy Did It:</strong> Her advisor disclosed her chronic illness in the introduction, and she mentioned her husband's care in her acknowledgments. Neither the illness nor the hospitalizations entered the intellectual content of the defense. It was presented with gratitude and love, not as a justification or excuse for the science.</div></div></details>
+                <details class="lesson"><summary>8. Navigating a Pre-Defense Faculty Appointment</summary><div class="lesson-content"><strong>The Lesson:</strong> The quality of your defense should not vary based on what you have already secured. A candidate who knows they have a job offer faces a specific temptation to coast or present the work as more settled than it is. Hold the standard regardless of the circumstances.<div class="how-they-did"><strong>How Lucy Did It:</strong> Despite having a faculty position at UC San Diego, she did not present her work as more complete than it was. Her presentation of limitations was honest, her future directions were genuinely open rather than decorative, and her framing of what the model does and does not yet explain was careful throughout.</div></div></details>
+                <details class="lesson"><summary>9. Acknowledging Collaborators — Specificity as Respect</summary><div class="lesson-content"><strong>The Lesson:</strong> Acknowledgment sections are often formulaic. Specificity in acknowledgment communicates that you have genuinely been paying attention to the people around you and models the intellectual generosity that defines good scientific community membership.<div class="how-they-did"><strong>How Lucy Did It:</strong> She named specific contributions: a tweet capturing her advisor's character, undergraduate mentors, international collaborators, a dean who helped her develop pedagogically, and specific students she had mentored. Each name was accompanied by something specific rather than just a generic "thank you."</div></div></details>
+                <details class="lesson"><summary>10. Ending on Invitation, Not Conclusion</summary><div class="lesson-content"><strong>The Lesson:</strong> How you end your presentation matters. A brief, genuinely amusing line that is topically connected to your research signals confidence, self-awareness, and the readiness to engage. It tells the audience you welcome the interrogation phase rather than merely submitting to it.<div class="how-they-did"><strong>How Lucy Did It:</strong> Her final words before opening for questions were: "Thank you all for spending your cognitive resources with me in this hour." This was a clever callback to her topic, released the tension of a long technical presentation gently, and signaled that the conversation was beginning.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Lucy Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Analogy</strong></td><td>Single dinner party analogy extended across all three studies</td><td>Find one analogy that scales; sustain it throughout</td></tr>
+                            <tr><td><strong>Structure</strong></td><td>Three explicit questions, each necessitated by the previous</td><td>Questions > chapters as organisational units</td></tr>
+                            <tr><td><strong>Math translation</strong></td><td>Named the equation, then translated it into one plain sentence</td><td>You must be able to say what your equation means</td></tr>
+                            <tr><td><strong>Model predictions</strong></td><td>Named three predictions before showing data</td><td>Specificity demonstrates falsifiability</td></tr>
+                            <tr><td><strong>Multi-level analysis</strong></td><td>Theory, behaviour, and brain kept explicitly connected</td><td>Unifying thread must be repeated, not assumed</td></tr>
+                            <tr><td><strong>Future directions</strong></td><td>Distinguished three complexity types; opened new conceptual space</td><td>Future work should open the argument, not just fix its limits</td></tr>
+                            <tr><td><strong>Personal adversity</strong></td><td>Named only in acknowledgments, not in the science</td><td>Context belongs in acknowledgments; not in the argument</td></tr>
+                            <tr><td><strong>Faculty appointment</strong></td><td>Did not lower scientific standards after securing position</td><td>The bar does not move based on what you have already won</td></tr>
+                            <tr><td><strong>Acknowledgments</strong></td><td>Specific, named, with particular contributions attached</td><td>Specificity communicates genuine attention</td></tr>
+                            <tr><td><strong>Closing</strong></td><td>Topically connected humor before Q&A</td><td>End on invitation, not conclusion</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frank van Caspel -->
+        <div id="frank" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Frank van Caspel (Philosophy)</h3>
+                <p>Focus: Defending deeply contested philosophical arguments, handling the formal European opponent format, and maintaining intellectual precision.</p>
+                <a href="https://youtu.be/NFqtZuviWwk?si=ZOQmnX30mNKow1oF" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. The European Opponent Format</summary><div class="lesson-content"><strong>The Lesson:</strong> Know your defense format before you prepare for it. In opponent-based European formats, prepare for extended adversarial exchange on your central claims — not just clarifying questions. Your preparation should include identifying the arguments most vulnerable to sustained philosophical challenge.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank defended in the Dutch promotie format with opponents from multiple European countries. He prepared for sustained adversarial exchange, knowing opponents would press their challenges repeatedly within their allotted time without yielding the floor.</div></div></details>
+                <details class="lesson"><summary>2. The Ten-Minute Opening</summary><div class="lesson-content"><strong>The Lesson:</strong> In philosophy and theoretical humanities, the ten-minute public summary is a separate intellectual exercise. It requires identifying the single most important move your thesis makes and presenting it so clearly that a non-specialist can follow the argument without any of the apparatus.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank presented the problem, the failure mode of existing solutions, his interventionist diagnosis, and his solution in 10 minutes without a single formula, using only the slider-speaker analogy and the brain-as-confounding-variable argument.</div></div></details>
+                <details class="lesson"><summary>3. The Extensionality Challenge</summary><div class="lesson-content"><strong>The Lesson:</strong> When an opponent offers you a taxonomy of interpretations of a term you have used and asks which you meant, do not pick one interpretation and defend it without addressing the others. Show that you understand why the distinctions matter and explain which version your argument requires.<div class="how-they-did"><strong>How Frank Did It:</strong> When Professor Kriegel identified three interpretations of "extensional," Frank distinguished intra-level and inter-level descriptions, identified which version he needed, showed compatibility between Davidson and Woodward, and acknowledged where further precision was required.</div></div></details>
+                <details class="lesson"><summary>4. When an Opponent Has Read Your Thesis Differently</summary><div class="lesson-content"><strong>The Lesson:</strong> The moment when an examiner says "I read your thesis completely differently" is among the most dangerous. Acknowledge that the text failed to make the argument clear, identify exactly what was insufficiently clear, explain the actual intended argument, and hold the substance while conceding the presentation.<div class="how-they-did"><strong>How Frank Did It:</strong> When Professor Baumgartner said he didn't see Frank's goal of saving type-level causation, Frank acknowledged the failure of clarity directly ("I will gladly agree with you that wasn't clear enough") and immediately proceeded to explain what the position actually was without conceding the substance.</div></div></details>
+                <details class="lesson"><summary>5. Handling a Challenge to Your Sources</summary><div class="lesson-content"><strong>The Lesson:</strong> When an examiner identifies a genuinely flawed argument or example in your thesis, the correct response is not to defend it. Name the error, acknowledge that the example fails, and either offer an alternative or concede the specific point while clarifying whether the broader argument survives.<div class="how-they-did"><strong>How Frank Did It:</strong> When Professor Mooner pointed out a physics error in Frank's rotating sphere counter-example, Frank immediately said, "Then the example is simply badly chosen," did not try to save it, and proposed a better counter-example.</div></div></details>
+                <details class="lesson"><summary>6. Admitting Formulation Errors Without Conceding Substance</summary><div class="lesson-content"><strong>The Lesson:</strong> Preparing for your defense requires identifying the places where the argument is correct but the expression is unclear. Opponents can detect the difference between a candidate defending an unclear expression and a candidate defending a flawed argument. The former is recoverable; the latter requires genuine intellectual engagement.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank repeatedly said "I should have formulated this differently" to various opponents, conceding the text's expression while immediately providing the clearest statement of his actual position, protecting the core argument.</div></div></details>
+                <details class="lesson"><summary>7. Holding Ground Under Sustained Pressure</summary><div class="lesson-content"><strong>The Lesson:</strong> In disciplines where experts genuinely disagree, the examination tests whether you can hold a defensible position under sustained challenge, respond to objections with arguments rather than deference, and distinguish between positions you will modify and positions you will defend.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank used the phrase "I firmly disagree" explicitly when Dr. Ronen claimed all causally relevant information is at the neural level, defending his position with philosophical reasons rather than retreating or conceding.</div></div></details>
+                <details class="lesson"><summary>8. Handling Abstract Philosophical Challenges</summary><div class="lesson-content"><strong>The Lesson:</strong> Abstract philosophical challenges about the metaphysical status of your theoretical commitments cannot be deflected by retreating to empirical claims. Acknowledging ambivalence where it genuinely exists is more credible than asserting a clean metaphysical position you have not actually defended.<div class="how-they-did"><strong>How Frank Did It:</strong> When asked what kind of realist he was, Frank honestly stated his ambivalence, distinguishing two levels: realist for relata, but closer to a pragmatist for causal relations themselves, while still defending a determinate philosophical position.</div></div></details>
+                <details class="lesson"><summary>9. Using Analogy Under Pressure</summary><div class="lesson-content"><strong>The Lesson:</strong> In a sustained philosophical examination, the same concrete example used carefully across multiple exchanges serves as a shared vocabulary. An example that works should be used more than once if it is vivid, philosophically precise, and flexible.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank repeatedly used the "beer and fridge" example to anchor abstract arguments about mental causation and overlapping explanandum, giving opponents a stable reference point to test his claims from different angles.</div></div></details>
+                <details class="lesson"><summary>10. Defending Your Theoretical Vocabulary</summary><div class="lesson-content"><strong>The Lesson:</strong> When an opponent challenges a technical term with multiple competing definitions, be prepared to specify which version your argument requires, why it is appropriate, and how it differs from competing uses. Do not oscillate between different senses of the term under pressure.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank defended Davidson's version of supervenience on its own terms, distinguishing it from Kim's ontological supervenience, and framed it as a commitment to monism without conflating the two definitions.</div></div></details>
+                <details class="lesson"><summary>11. The Format Lesson</summary><div class="lesson-content"><strong>The Lesson:</strong> In European opponent-format defenses, the substance of the examination is entirely in the Q&A. Identify which of your thesis's central claims is most vulnerable to sustained philosophical challenge, and prepare for extended adversarial discussion on precisely that claim.<div class="how-they-did"><strong>How Frank Did It:</strong> Frank prepared extensively for the extended opponent exchanges, particularly the intellectual center of the defense with Professor Baumgartner on the type/token distinction, which was clearly the most critical preparation he could have done.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Frank Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening presentation</strong></td><td>Clear problem-solution-significance in 10 minutes, using one analogy</td><td>Ten-minute summaries are a distinct intellectual exercise from the thesis</td></tr>
+                            <tr><td><strong>Extensionality challenge</strong></td><td>Identified which version he needed; showed compatibility; acknowledged need for precision</td><td>When offered multiple interpretations of your own term, engage all of them</td></tr>
+                            <tr><td><strong>Baumgartner exchange</strong></td><td>Admitted formulation failure; held substance; clarified intended position</td><td>Concede expression; hold argument — know which is which</td></tr>
+                            <tr><td><strong>Physics counter-example</strong></td><td>"The example is simply badly chosen" — immediately moved on</td><td>Don't defend indefensible examples from your own thesis</td></tr>
+                            <tr><td><strong>Formulation errors</strong></td><td>Named them directly; reformulated clearly</td><td>Thesis clarity and argument validity are separable</td></tr>
+                            <tr><td><strong>Sustained disagreement</strong></td><td>"I firmly disagree" — with reasons, not deference</td><td>Know which positions you will modify and which you will defend</td></tr>
+                            <tr><td><strong>Realism question</strong></td><td>Named the ambivalence honestly; defended the determinate argument</td><td>Acknowledging philosophical ambivalence is more credible than false precision</td></tr>
+                            <tr><td><strong>Recurring example</strong></td><td>Beer-and-fridge used across multiple exchanges as shared vocabulary</td><td>A good example used consistently becomes a shared reference point</td></tr>
+                            <tr><td><strong>Supervenience</strong></td><td>Defended Davidson's version on its own terms, not conflated with Kim's</td><td>When a term has competing definitions, specify which version your argument requires</td></tr>
+                            <tr><td><strong>Format</strong></td><td>Brief opening; extended Q&A with multiple opponents</td><td>In European formats, the Q&A is the examination — prepare accordingly</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jenard Moore -->
+        <div id="jenard" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Jenard D. Moore (Qualitative Phenomenology)</h3>
+                <p>Focus: Navigating positionality, honoring participant voices, and embracing the relational dimensions of the viva.</p>
+                <a href="https://youtu.be/8dqbuQo3U2E?si=W-M5oGPX-R6oNr_q" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. Opening with Identity, Not Just Credentials</summary><div class="lesson-content"><strong>The Lesson:</strong> In qualitative research, your relationship to the topic is part of the intellectual argument. Opening with personal context — done carefully and purposefully — is not unprofessional self-disclosure; it is methodological transparency.<div class="how-they-did"><strong>How Jenard Did It:</strong> He began with a "Who Am I" slide, naming his identity, family, and professional history. This established that his positionality as a Black male was a source of depth, care, and credibility, not a bias to be bracketed away.</div></div></details>
+                <details class="lesson"><summary>2. Choosing a Framework That Matches Your Stance</summary><div class="lesson-content"><strong>The Lesson:</strong> Frameworks should visibly shape what you study and how you interpret it. Be prepared to explain in plain language — not just academic vocabulary — why this framework rather than another.<div class="how-they-did"><strong>How Jenard Did It:</strong> He used Sean Harper's anti-deficit achievement framework to flip the lens from what is wrong to what makes Black males succeed. He explained it accessibly as "seeing the glass half full," demonstrating how the framework drove his entire study design.</div></div></details>
+                <details class="lesson"><summary>3. Methodology Aligned with Positionality</summary><div class="lesson-content"><strong>The Lesson:</strong> The question examiners ask is not "are you biased?" but "do you know your biases and what have you done about them?" Naming your bias and your methodological response is what rigour looks like in qualitative research.<div class="how-they-did"><strong>How Jenard Did It:</strong> He chose transcendental phenomenology to explicitly bracket his assumptions. He named his positionality, identified it as a potential source of bias, and described specific procedural steps (member checking, triangulation) taken to manage it systematically.</div></div></details>
+                <details class="lesson"><summary>4. Triangulation as Both Rigour and Discovery</summary><div class="lesson-content"><strong>The Lesson:</strong> Examiners are interested in the quality of data produced by each method, not just the number of methods deployed. Be prepared to reflect critically on what each method yielded differently.<div class="how-they-did"><strong>How Jenard Did It:</strong> When asked which method was most impactful, he honestly identified journal prompts as producing the rawest, most emotionally authentic data. This demonstrated deep analytical engagement and highlighted the relational trust he had built with participants.</div></div></details>
+                <details class="lesson"><summary>5. Handling Unexpected Findings with Honesty</summary><div class="lesson-content"><strong>The Lesson:</strong> Unexpected findings demonstrate that your data drove your analysis rather than your hypotheses driving your data. Prepare to name genuinely unexpected findings and explain why they challenged your prior assumptions.<div class="how-they-did"><strong>How Jenard Did It:</strong> He named two unanticipated findings without hesitation: a participant's community college pathway and the profound story of a participant who lost a parent. He highlighted the latter as its own case study, showing openness to what the data produced.</div></div></details>
+                <details class="lesson"><summary>6. Participant Representation as an Ethical Act</summary><div class="lesson-content"><strong>The Lesson:</strong> How you present your participants is itself an intellectual and ethical statement. In phenomenological research, honoring participant voice is a methodological commitment, not just a relational virtue.<div class="how-they-did"><strong>How Jenard Did It:</strong> He profiled his participants collectively and used specific quotes to give individual voices shape. He emphasized their achievements (e.g., seven of ten holding master's degrees) to actively counter dominant deficit narratives about Black males.</div></div></details>
+                <details class="lesson"><summary>7. Limitations and Delimitations — Named Clearly</summary><div class="lesson-content"><strong>The Lesson:</strong> Limitations call for acknowledgment; delimitations call for justification. Conflating the two or treating both as simple apologies weakens your defense. Know the difference and defend your boundaries.<div class="how-they-did"><strong>How Jenard Did It:</strong> He was direct about limitations (technology failures, scheduling) and equally direct about delimitations (focusing only on HBCUs in the Southeast). He justified his boundaries honestly and recommended future research for PWI settings.</div></div></details>
+                <details class="lesson"><summary>8. Future Research That Is Already in Motion</summary><div class="lesson-content"><strong>The Lesson:</strong> The "future directions" question is an opportunity to demonstrate intellectual momentum. The most convincing answers are specific, methodologically grounded, and already in partial motion.<div class="how-they-did"><strong>How Jenard Did It:</strong> He described concrete, active directions: corporate partnerships to support students before they arrive, a survey instrument under development with collaborators, and plans to explore Black male experiences at PWIs in different regions.</div></div></details>
+                <details class="lesson"><summary>9. The "Vignette" as a Research Communication Tool</summary><div class="lesson-content"><strong>The Lesson:</strong> A well-told narrative can carry your whole argument. A vignette is not an anecdote; it is a structured, purposeful narrative drawn from your data that illustrates theoretical patterns and gives examiners a way into abstract findings.<div class="how-they-did"><strong>How Jenard Did It:</strong> The extended profile of "Chris" — from losing his father at age four to mentorship, HBCU success, and giving back — grounded abstract themes in the texture of a lived life. It showed the mechanism of Black male initiatives from the inside.</div></div></details>
+                <details class="lesson"><summary>10. Reading the Room — and the Relationship</summary><div class="lesson-content"><strong>The Lesson:</strong> Prepare for the committee you actually have. Knowing their intellectual values, expectations, and relational style is part of preparation. Match their emotional register while maintaining scholarly rigor.<div class="how-they-did"><strong>How Jenard Did It:</strong> Jenard's defense benefited from a warm, affirming committee that had worked with him for years. He matched their emotional register, demonstrating high emotional intelligence and leveraging his longstanding relational context to enhance the scholarly exchange.</div></div></details>
+                <details class="lesson"><summary>11. The Role of Personal Testimony at the Close</summary><div class="lesson-content"><strong>The Lesson:</strong> How you receive the outcome — with grace, gratitude, and genuine acknowledgment — is a statement about who you are as a scholar and a person. The closing moments belong to you, and they are witnessed.<div class="how-they-did"><strong>How Jenard Did It:</strong> He accepted the outcome with grace, framing it within a generational context and expressing profound gratitude, demonstrating that how you receive a degree matters as much as how you defend it.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Jenard Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening</strong></td><td>Identity + motivation before research questions</td><td>Positionality is part of the argument in qualitative work</td></tr>
+                            <tr><td><strong>Framework</strong></td><td>Anti-deficit + social cognitive, coherently linked</td><td>Frameworks should visibly shape what you find</td></tr>
+                            <tr><td><strong>Methodology choice</strong></td><td>Named his bias, named his methodological response</td><td>"Are you biased?" is less important than "do you know your biases?"</td></tr>
+                            <tr><td><strong>Triangulation</strong></td><td>Reflected on which method was richest and why</td><td>Qualitative rigour means knowing what your data yielded</td></tr>
+                            <tr><td><strong>Unexpected findings</strong></td><td>Named two, explained why they were unexpected</td><td>Openness to data is a methodological virtue</td></tr>
+                            <tr><td><strong>Participant representation</strong></td><td>Gave participants voice through quotes and vignette</td><td>Representation is an ethical and intellectual act</td></tr>
+                            <tr><td><strong>Limitations/delimitations</strong></td><td>Distinguished clearly between the two</td><td>Delimitations need justification, not apology</td></tr>
+                            <tr><td><strong>Future research</strong></td><td>Concrete, specific, already in motion</td><td>Demonstrate momentum, not just good intentions</td></tr>
+                            <tr><td><strong>Vignette</strong></td><td>Chris's story grounded abstract findings in a life</td><td>One well-told narrative can carry your whole argument</td></tr>
+                            <tr><td><strong>Relational close</strong></td><td>Accepted the outcome with grace and generational context</td><td>How you receive a degree matters as much as how you defend it</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meredith Thomas -->
+        <div id="meredith" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Meredith Thomas (Quantitative Quasi-Experimental)</h3>
+                <p>Focus: Handling null results with statistical honesty, explaining complex stats to mixed audiences, and integrating practitioner experience.</p>
+                <a href="https://youtu.be/XW0J4nr4_qM?si=XQS6WZ8DGBYcl8s7F" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. Opening with Professional Identity as Methodological Credential</summary><div class="lesson-content"><strong>The Lesson:</strong> In practitioner-focused doctoral programs, your professional experience is not background noise — it is part of your methodological standing. Opening by locating yourself precisely within the professional context of your research communicates that your study was not designed from the outside.<div class="how-they-did"><strong>How Meredith Did It:</strong> She introduced herself as a practicing gifted and talented specialist with over two decades of classroom experience, supervisory and principal certifications, and a published authorship record, grounding her philosophical starting point in Sternberg's triarchic theory as a matter of professional conviction.</div></div></details>
+                <details class="lesson"><summary>2. The Play-Doh Analogy — Making Abstract Concepts Tactile</summary><div class="lesson-content"><strong>The Lesson:</strong> A single accessible analogy that captures your central concept will be remembered long after the statistical tables are forgotten. The test of the analogy is whether it can carry the conceptual weight when the formal language is removed.<div class="how-they-did"><strong>How Meredith Did It:</strong> She explained convergent thinking as compressing different lumps of Play-Doh into one ball, and divergent thinking as breaking a puzzle into dozens of pieces to design a new puzzle, perfectly calibrating the concept for a mixed audience of specialists, practitioners, and family members.</div></div></details>
+                <details class="lesson"><summary>3. Handling a Null Result with Statistical Honesty</summary><div class="lesson-content"><strong>The Lesson:</strong> A null result handled with statistical precision is more credible than a positive result handled vaguely. Name it clearly, explain the statistical reason it may have occurred, note any directional trends, and frame it as a genuine finding that informs future studies.<div class="how-they-did"><strong>How Meredith Did It:</strong> When RQ2 failed to reject the null hypothesis, she named it directly, explained that the treatment group sample (n=21) was well below the 202 required by her power analysis, noted the positive trend in mean scores, and framed it as evidence that a larger study might reach significance.</div></div></details>
+                <details class="lesson"><summary>4. Explaining Statistical Concepts to a Mixed Audience</summary><div class="lesson-content"><strong>The Lesson:</strong> Statistical concepts should never be explained in the abstract and then silently assumed during results. Each time a concept appears, define it briefly in terms of what it means for your specific results to keep non-specialists engaged and demonstrate your own understanding.<div class="how-they-did"><strong>How Meredith Did It:</strong> She defined Type I and Type II errors specifically in the context of her study's achieved power and significance level, explaining which error was more likely and why the overall findings were still trustworthy, without talking down to her audience.</div></div></details>
+                <details class="lesson"><summary>5. The Scoring Modification — Turning a Limitation into a Contribution</summary><div class="lesson-content"><strong>The Lesson:</strong> When you encounter an unanticipated measurement problem, disclose it, explain why it mattered, describe your solution, and extend it into a formal recommendation. A methodological problem solved and named is a contribution, not a weakness.<div class="how-they-did"><strong>How Meredith Did It:</strong> She discovered that students who rushed through all 12 prompts could earn higher composite raw scores than those who invested deeply in fewer prompts. She standardised scores by calculating an average per question and recommended this mechanism be formally incorporated into the Williams CAP scoring manual.</div></div></details>
+                <details class="lesson"><summary>6. Delimitations vs. Limitations — A Distinction That Matters</summary><div class="lesson-content"><strong>The Lesson:</strong> Collapsing constraints into a single "limitations" section implies they were all beyond your control. Delimitations, properly named and justified, demonstrate considered design choices. Limitations, honestly named and contextualised, demonstrate intellectual honesty about boundaries.<div class="how-they-did"><strong>How Meredith Did It:</strong> She clearly distinguished her delimitations (choosing the Williams CAP, restricting to New Jersey) from her limitations (scoring challenges, demographic homogeneity), even reframing the latter as making her findings easier to generalise to a specific, well-defined population.</div></div></details>
+                <details class="lesson"><summary>7. Answering the "How Do We Convince Teachers?" Question</summary><div class="lesson-content"><strong>The Lesson:</strong> When asked about practical implications, the strongest answers integrate research findings with field-based professional knowledge. Show what the data showed, how you've seen it work, and why it is sustainable in practice.<div class="how-they-did"><strong>How Meredith Did It:</strong> She described her whole-class push-in lessons that create embedded professional development, noted that the strategies are enjoyable to teach, and cited the natural evidence loop of teachers calling her during the study to share student successes.</div></div></details>
+                <details class="lesson"><summary>8. Equity as a Closing Argument — Not a Footnote</summary><div class="lesson-content"><strong>The Lesson:</strong> Equity implications that genuinely emerge from your data should not be relegated to a brief paragraph at the end of a limitations section. If your study has something meaningful to say about who benefits and who is excluded, that argument deserves a prominent place.<div class="how-they-did"><strong>How Meredith Did It:</strong> She connected her empirical findings to the structural underrepresentation of minority students in gifted education, positioning divergent thinking instruction and creativity assessments not just as pedagogy but as an access mechanism for underidentified students.</div></div></details>
+                <details class="lesson"><summary>9. The Advice to Students — Authentic and Specific</summary><div class="lesson-content"><strong>The Lesson:</strong> Genuine passion for the topic, an active support network, and persistence through tedious phases are universal. But self-direction — keeping moving and thinking about the next problem before it arrives — is what separates those who finish strong from those who stall.<div class="how-they-did"><strong>How Meredith Did It:</strong> She advised finding a support community (her "squad"), keeping passion in focus by returning to why she cared, and being patient with herself. Her chair added that her relentless self-direction and ability to keep moving between assignments were key to her success.</div></div></details>
+                <details class="lesson"><summary>10. Condensing 244 Pages into 40 Minutes</summary><div class="lesson-content"><strong>The Lesson:</strong> Compression is not simplification. It is the discipline of knowing what must be in the presentation and what can remain in the thesis. Decide in advance what to leave behind so you can present the intellectual architecture clearly.<div class="how-they-did"><strong>How Meredith Did It:</strong> She announced she would cover only two major ideas from over a hundred articles, moved at a consistent pace without lingering, and kept her theoretical framework as a visible through-line, resulting in a presentation that felt complete without feeling rushed.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Meredith Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening</strong></td><td>Professional identity as methodological credential</td><td>Practitioner experience is evidence, not just background</td></tr>
+                            <tr><td><strong>Analogy</strong></td><td>Play-Doh for convergent vs. divergent thinking</td><td>Accessible analogies serve mixed-audience defenses</td></tr>
+                            <tr><td><strong>Null result</strong></td><td>Named directly, explained statistically, trended positively</td><td>A null result handled precisely is more credible than a positive result handled vaguely</td></tr>
+                            <tr><td><strong>Statistical explanation</strong></td><td>Defined each concept in terms of her specific results</td><td>Statistics must be contextualised, not just reported</td></tr>
+                            <tr><td><strong>Scoring modification</strong></td><td>Disclosed problem, described solution, extended to recommendations</td><td>A methodological problem solved and named is a contribution</td></tr>
+                            <tr><td><strong>Delimitations/limitations</strong></td><td>Distinguished clearly with specific justifications</td><td>Delimitations show design judgment; limitations show intellectual honesty</td></tr>
+                            <tr><td><strong>Practical implications</strong></td><td>Integrated research findings with field-based knowledge</td><td>Evidence + professional translation = the strongest practical answer</td></tr>
+                            <tr><td><strong>Equity</strong></td><td>Grounded in findings, not general aspiration</td><td>Equity implications must emerge from data to carry weight</td></tr>
+                            <tr><td><strong>Advice to students</strong></td><td>Specific, personal, and consistent with demonstrated behaviour</td><td>Community, passion, patience, and self-direction</td></tr>
+                            <tr><td><strong>Compression</strong></td><td>Decided what to leave out before the defense</td><td>Knowing what to exclude is as important as knowing what to include</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maryna Averkyna -->
+        <div id="maryna" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Maryna Averkyna (Urban Transportation Modeling)</h3>
+                <p>Focus: Navigating the European opponent format, language barriers, access constraints, and demonstrating resilience.</p>
+                <a href="https://www.youtube.com/live/9FsfezlKgjc?si=SGnqvbzNqKg7wu9hF" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. The European Opponent Format</summary><div class="lesson-content"><strong>The Lesson:</strong> Know your defense format before you walk in. In opponent-based defenses, assume your opponents have read your thesis more carefully than almost anyone else ever will. They will test logical consistency, probe definitional precision, and push on claimed novelty.<div class="how-they-did"><strong>How Maryna Did It:</strong> Her defense at the Estonian Business School included two pre-assigned opponents who had read the thesis in full and prepared formal written analyses. Their questions were structured, sequential, and thematically progressive, moving from core arguments to novelty and future directions.</div></div></details>
+                <details class="lesson"><summary>2. Opening with Structure, Not Just Results</summary><div class="lesson-content"><strong>The Lesson:</strong> Structural signposting is necessary but not sufficient. The most memorable openings combine a map of what you will cover with an early anchor in human or practical significance. Don't delay the story of why your work matters.<div class="how-they-did"><strong>How Maryna Did It:</strong> She opened by laying out a clear content map (area of research, RQs, algebraic system, AI tools). However, the human stakes—being asked directly by city officials for help—came much later in the defense. Moving that story forward would have made the opening more compelling.</div></div></details>
+                <details class="lesson"><summary>3. Handling the "What Is the Novelty?" Question</summary><div class="lesson-content"><strong>The Lesson:</strong> Prepare a 60-second, single-breath answer to the novelty question before your defense. The formula is: "My contribution is [X], which differs from prior approaches in [Y], and this matters because [Z]." Practice it until it is fluent.<div class="how-they-did"><strong>How Maryna Did It:</strong> She grounded novelty in the application of algebraic system theory and logic-based reasoning to justify group decision-making in local government. The answer was credible but took time to arrive, requiring the examiner to do some of the synthesising work.</div></div></details>
+                <details class="lesson"><summary>4. Answering Critique of Specific Items</summary><div class="lesson-content"><strong>The Lesson:</strong> When an examiner singles out a specific item as "awkward," the correct response is almost never to abandon it. It is to explain its evidentiary basis. Know where every variable, decision, or claim in your work came from.<div class="how-they-did"><strong>How Maryna Did It:</strong> When challenged on items like "free public transport" and "prohibiting private cars," she traced them directly to interview data from Pölva and traffic overload realities in small towns, contextualising them empirically rather than retracting them or offering empty agreement.</div></div></details>
+                <details class="lesson"><summary>5. Navigating the Language Barrier</summary><div class="lesson-content"><strong>The Lesson:</strong> If defending in a non-primary language, use concrete examples as your fallback when abstract formulation is difficult. Specificity communicates competence even when fluency is imperfect. Never fake comprehension; asking for clarification is far better than answering the wrong question.<div class="how-they-did"><strong>How Maryna Did It:</strong> She returned to concrete examples from her fieldwork in Haapsalu, Pölva, and Kuressaare whenever abstract formulations became difficult. She also paused visibly to organize her responses rather than filling silence with uncertain language or pretending to understand a question she hadn't followed.</div></div></details>
+                <details class="lesson"><summary>6. The Multimodal Data Question</summary><div class="lesson-content"><strong>The Lesson:</strong> Some questions will expose the genuine outer boundary of your work. Acknowledge the validity of the question honestly, state what your work does and does not address, and frame the gap as a legitimate direction for future research rather than answering tangentially.<div class="how-they-did"><strong>How Maryna Did It:</strong> When asked about fusing natural language with sensor-based data, her response was tangential. A more credible approach would have been to honestly concede that integrating real-time sensor data is a genuine next step her framework does not yet address, turning a limitation into a clear future direction.</div></div></details>
+                <details class="lesson"><summary>7. The "Why Estonia?" and Access Problem</summary><div class="lesson-content"><strong>The Lesson:</strong> Access constraints are common methodological challenges. The better approach is to acknowledge them as part of your methodological transparency and explain what you did within those constraints that still produced valid findings. Turning a limitation into a reflection on research practice is a sign of maturity.<div class="how-they-did"><strong>How Maryna Did It:</strong> She explained that Estonian officials were unusually open and collaborative compared to other countries. Her supervisor reinforced that her physical presence—visiting towns, sitting in buses, attending meetings—produced data that remote correspondence never would, validating her methodological reality.</div></div></details>
+                <details class="lesson"><summary>8. The Personal Motivation Question</summary><div class="lesson-content"><strong>The Lesson:</strong> Personal motivation questions are not traps; they are moments when examiners want to see whether the person behind the thesis is intellectually genuine. An honest, specific, and personal answer almost always lands better than a rehearsed statement about advancing the field.<div class="how-they-did"><strong>How Maryna Did It:</strong> When asked why she wanted a third PhD, she gave a completely unscripted, honest answer about her desire to work with European students, her attraction to new methodologies, and the personal cost of separation from family during an active conflict. The committee responded warmly to her authenticity.</div></div></details>
+                <details class="lesson"><summary>9. The Future Research Response</summary><div class="lesson-content"><strong>The Lesson:</strong> Future research directions become genuinely compelling when they are grounded in real stakes. Think not only about what is academically feasible but about what matters in the world your work touches. The more specific and human you can make the connection, the more memorable it will be.<div class="how-they-did"><strong>How Maryna Did It:</strong> When asked about extending her methodology to rebuilding war-damaged towns in Ukraine, she pulled out photographs of destroyed public transport in Kherson and spoke directly about how her EU comparative data could support reconstruction planning. It was a powerful connection between technical research and a humanitarian crisis.</div></div></details>
+                <details class="lesson"><summary>10. What the Supervisor's Remarks Revealed</summary><div class="lesson-content"><strong>The Lesson:</strong> Your supervisor's remarks are a signal to you about what your committee is watching for. Supervisors who emphasise groundedness, discipline, and practical embeddedness are telling you: we notice when candidates float at the level of abstraction and never touch the ground of their data.<div class="how-they-did"><strong>How Maryna Did It:</strong> Professor Peter Lawrence emphasised keeping research grounded, doing genuinely laborious calculation work (110 comparisons, 1,808 pairings), and physically attending the places being studied. He noted that after her physical visits, several officials invited her to work with them, validating her embedded approach.</div></div></details>
+                <details class="lesson"><summary>11. The Closing Acknowledgment</summary><div class="lesson-content"><strong>The Lesson:</strong> If your doctoral journey has involved exceptional personal difficulty, a brief, dignified acknowledgment at the close is entirely appropriate and humanises the achievement. What is never appropriate is using personal difficulty as a substitute for methodological rigour during the examination itself.<div class="how-they-did"><strong>How Maryna Did It:</strong> She named her displacement from Ukraine, her family's absence, and the personal cost of six years of study during a national crisis. She stated it simply and moved to gratitude, without using it as an excuse during the examination. The work stood on its own evidence; the context belonged in the acknowledgments.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Maryna Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Opening</strong></td><td>Structural map, but delayed the human stakes</td><td>Move the "why it matters" story forward</td></tr>
+                            <tr><td><strong>Novelty question</strong></td><td>Substantive but slow to arrive</td><td>Prepare a 60-second novelty answer in advance</td></tr>
+                            <tr><td><strong>Specific item challenge</strong></td><td>Traced items to fieldwork evidence</td><td>Know the empirical source of every claim</td></tr>
+                            <tr><td><strong>Language constraints</strong></td><td>Used concrete examples as fallback</td><td>Specificity carries more weight than fluency</td></tr>
+                            <tr><td><strong>Unanswerable question</strong></td><td>Answered adjacent rather than honestly conceding</td><td>Acknowledge limits clearly; frame as future work</td></tr>
+                            <tr><td><strong>Access constraints</strong></td><td>Explained them as a methodological reality</td><td>Transparency about constraints is a strength</td></tr>
+                            <tr><td><strong>Personal motivation</strong></td><td>Honest, unscripted, personally specific</td><td>Authenticity outperforms rehearsed ambition</td></tr>
+                            <tr><td><strong>Future application</strong></td><td>Connected to active humanitarian stakes</td><td>Ground future work in real-world significance</td></tr>
+                            <tr><td><strong>Supervisor's remarks</strong></td><td>Highlighted groundedness and laborious calculation</td><td>Fieldwork presence and calculation rigour matter</td></tr>
+                            <tr><td><strong>Closing</strong></td><td>Named personal cost briefly and with dignity</td><td>Acknowledge difficulty after, not during, the defense</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Natasha Jaques -->
+        <div id="natasha" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Natasha Jaques (Frontier AI & Social Learning)</h3>
+                <p>Focus: Managing multi-project dissertations, handling deeply technical Q&A from domain experts, and engaging with ethical implications.</p>
+                <a href="https://youtu.be/a-oWa2CS8jg?si=b71rJ8sxxqcVxH7kF" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. The Unifying Theme as Intellectual Architecture</summary><div class="lesson-content"><strong>The Lesson:</strong> In a multi-project dissertation, the intellectual architecture — the claim that holds all the parts together — must be visible from the beginning, reinforced throughout, and restated at the end. The claim is not the topic; it is the argument.<div class="how-they-did"><strong>How Natasha Did It:</strong> She explicitly stated her unifying claim at the outset: social learning is a core mechanism of human intelligence, and incorporating it into AI agents improves their performance across radically different domains. Every project was positioned as a different instantiation of this core insight.</div></div></details>
+                <details class="lesson"><summary>2. Pausing for Questions Between Projects</summary><div class="lesson-content"><strong>The Lesson:</strong> For defenses in technical fields with sophisticated audiences, pausing for questions between sections can transform a monologue into a dialogue. It requires confidence, but it creates a more intellectually honest space where the committee's questions shape the presentation.<div class="how-they-did"><strong>How Natasha Did It:</strong> She stopped after each major project and explicitly invited clarifying questions ("I want to stop right now if anyone has a question..."). This managed cognitive load, allowed probing before context faded, and modelled the format of a major conference talk.</div></div></details>
+                <details class="lesson"><summary>3. Motivating Technical Work with Visceral Examples</summary><div class="lesson-content"><strong>The Lesson:</strong> The example you choose to open a project section should not merely illustrate the topic — it should motivate the technical approach and reveal the gap the research fills. A good example says "here is why the existing approaches fail."<div class="how-they-did"><strong>How Natasha Did It:</strong> She used a real Alexa transcript showing costly errors with affective signals, noted that everyone has yelled at their Roomba, and grounded mood prediction in the image of receiving a weather forecast for your own stress level. Each example did real conceptual work.</div></div></details>
+                <details class="lesson"><summary>4. Inviting the Audience to Identify Problems</summary><div class="lesson-content"><strong>The Lesson:</strong> Slowing down at key conceptual obstacles and inviting the audience to identify the problem before presenting your solution shows intellectual honesty about the difficulty of the work and makes your solutions feel earned rather than delivered.<div class="how-they-did"><strong>How Natasha Did It:</strong> After explaining the social influence reward, she paused and asked: "Does anybody see a problem with rewarding an agent for causally influencing the actions of another agent?" She guided the audience to realize that influencing is not the same as helping before presenting her solutions.</div></div></details>
+                <details class="lesson"><summary>5. Handling Genuinely Hard Q&A</summary><div class="lesson-content"><strong>The Lesson:</strong> When facing deep technical or philosophical challenges, identify the minimal claim actually supported by your results, distinguish it from stronger claims you are not making, and look for the deeper motivation behind the examiner's question.<div class="how-they-did"><strong>How Natasha Did It:</strong> When challenged on "what is social?", she identified the minimal shared structure (modeling intentions to coordinate). When Nando answered his own question about discrete symbols, she found the deeper motivation: discrete symbols are required for human-AI interfaces, not just agent-to-agent communication.</div></div></details>
+                <details class="lesson"><summary>6. The Commercial Exploitation Question</summary><div class="lesson-content"><strong>The Lesson:</strong> In fields with dual-use potential, ethical questions are central to how work is evaluated. A candidate who cannot engage thoughtfully with the ethical implications of their research is not a complete scientist. Prepare a considered answer to "What could go wrong?"<div class="how-they-did"><strong>How Natasha Did It:</strong> She engaged directly with the surveillance capitalism question, noting she had consciously avoided follow-up work on social influence because it "gets dangerous really fast." She reframed the influence metric as a detection tool and connected affective computing to long-term well-being.</div></div></details>
+                <details class="lesson"><summary>7. Honest Self-Assessment of a Premature Paper</summary><div class="lesson-content"><strong>The Lesson:</strong> The most credible moment in a sophisticated defense is often when the candidate acknowledges — without prompting — that a part of their work fell short of their own standards, and explains why with specificity. This demonstrates intellectual integrity.<div class="how-they-did"><strong>How Natasha Did It:</strong> She agreed her conversational AI rewards were not the final answer and admitted the dialogue project was "a little premature" and rushed due to graduation pressure. She distinguished between what was publishable under time constraints and what satisfied her scientific standards.</div></div></details>
+                <details class="lesson"><summary>8. Connecting Neuroscience to Justify the Framework</summary><div class="lesson-content"><strong>The Lesson:</strong> When defending a contested methodological framework, combine pragmatic utility with scientific convergence. A framework justified only by computational convenience is more vulnerable than one that points to independent empirical support from another discipline.<div class="how-they-did"><strong>How Natasha Did It:</strong> When asked if RL was the right framework for social learning, she cited well-replicated work showing that dopamine neurons encode a temporal difference signal, arguing this constitutes a promising clue that the RL framework is biologically grounded.</div></div></details>
+                <details class="lesson"><summary>9. The "What Would You Have Done Differently" Question</summary><div class="lesson-content"><strong>The Lesson:</strong> The best answers to this question name specific decisions, explain why they were made at the time, and derive an insight about research practice from them. Vague or strategic answers reveal shallow reflection.<div class="how-they-did"><strong>How Natasha Did It:</strong> She named abandoned projects, identified a systematic time discipline problem, and derived the principle: "It makes more sense to put out fewer really impactful papers than just churn out papers before they're ready." She was analytically self-critical, not just regretful.</div></div></details>
+                <details class="lesson"><summary>10. Engaging the Advisor's Challenge as a Peer</summary><div class="lesson-content"><strong>The Lesson:</strong> By the defense, you should have thought about your research deeply enough to hold a genuine intellectual position in dialogue with your advisor. Act like the peer your committee believes you have become.<div class="how-they-did"><strong>How Natasha Did It:</strong> When Roz Picard challenged the premise of pre-trained models, Natasha did not defer. She engaged substantively, defending the representational power of large models while acknowledging Roz's developmental aspiration, and proposed a curriculum approach to bridge the two.</div></div></details>
+                <details class="lesson"><summary>11. The Committee as a Scientific Community</summary><div class="lesson-content"><strong>The Lesson:</strong> Your committee members are not just evaluators — they are the first scientific community in which your work must survive. Build relationships with them throughout the degree, as the questions that improve your research will be the ones asked at the defense.<div class="how-they-did"><strong>How Natasha Did It:</strong> The committee's questions revealed years of deep intellectual engagement: Nando noted his questions spurred her ICML paper, and Joelle had given detailed feedback on hyperparameters. Natasha was sufficiently embedded in the community that her examiners were also her collaborators.</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Natasha Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Unifying theme</strong></td><td>Social learning as the thread across four distinct projects</td><td>The argument must hold the dissertation together, not just the topic</td></tr>
+                            <tr><td><strong>Format</strong></td><td>Paused between projects for real-time questions</td><td>Confidence enables dialogue; dialogue improves understanding</td></tr>
+                            <tr><td><strong>Motivation</strong></td><td>Visceral, recognisable examples before each project</td><td>Examples should reveal the gap, not just illustrate the topic</td></tr>
+                            <tr><td><strong>Audience engagement</strong></td><td>Asked the audience to identify problems before solving them</td><td>Intellectual honesty about difficulty makes solutions feel earned</td></tr>
+                            <tr><td><strong>Hard Q&A</strong></td><td>Distinguished minimal claim from stronger claim; held the line</td><td>Answer the strongest version of the challenge, not the weakest</td></tr>
+                            <tr><td><strong>Ethical challenge</strong></td><td>Engaged directly with dual-use risks; named specific concerns</td><td>Ethical fluency is now a core scientific competency</td></tr>
+                            <tr><td><strong>Premature paper</strong></td><td>Named it specifically and analytically</td><td>Honest self-assessment is more credible than total defence</td></tr>
+                            <tr><td><strong>Framework justification</strong></td><td>Connected RL to dopamine temporal difference signals</td><td>Combine pragmatic utility with scientific convergence</td></tr>
+                            <tr><td><strong>"What differently"</strong></td><td>Specific, analytical, principled — derived a research principle</td><td>Name decisions, explain them, derive insights from them</td></tr>
+                            <tr><td><strong>Advisor challenge</strong></td><td>Held a genuine intellectual position; engaged as a peer</td><td>By the defense, you should be arguing with your advisor, not echoing them</td></tr>
+                            <tr><td><strong>Committee relationship</strong></td><td>Questions during PhD directly shaped the defense Q&A</td><td>Your committee is your first scientific community</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nate Veldt -->
+        <div id="nate" class="case-content">
+            <div class="card">
+                <h3>Key Strategies: Nate Veldt (Theoretical Computer Science)</h3>
+                <p>Focus: Communicating formal mathematical results to mixed audiences and using pedagogical innovation to manage time constraints.</p>
+                <a href="https://youtu.be/g6I1WhYE2Kk?si=5QuJTTuKi3j7R1d4F" target="_blank" rel="noopener noreferrer" class="yt-btn">Watch Defense on YouTube</a>
+                
+                <h4>Detailed Key Lessons</h4>
+                <details class="lesson"><summary>1. The Advisor's Introduction as Research Metaphor</summary><div class="lesson-content"><strong>The Lesson:</strong> Advisor introductions should characterise, not just catalogue. The best introductions tell the audience something true about the candidate's intellectual identity that the candidate cannot say about themselves, setting a tone that frames the entire defense.<div class="how-they-did"><strong>How Nate Did It:</strong> His advisor, David Gleich, used geographic distance (Margaret River, Australia) as a metaphor for Nate's intellectual reach from his starting point, cleverly introducing the concept of antipodes and orientable surfaces—concepts that connect to Nate's domain of mathematical topology.</div></div></details>
+                <details class="lesson"><summary>2. Clearing the Air on Terminology</summary><div class="lesson-content"><strong>The Lesson:</strong> Identify the two or three terms most likely to cause divergence between your intended meaning and the audience's default understanding. Address them explicitly before they cause passive disengagement. This is professional, not condescending.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate immediately distinguished "graphs" (mathematical structures representing pairwise relationships) from "plots" or "figures", showing real-world examples like social and airline networks before any formula appeared, ensuring the mixed audience stayed aligned.</div></div></details>
+                <details class="lesson"><summary>3. Structuring as a Journey: Concrete to Abstract and Back</summary><div class="lesson-content"><strong>The Lesson:</strong> In mathematical defenses, present applications first. Show that existing approaches fail. Only then introduce your framework as the answer to a problem the audience already understands. The logical order is rarely the pedagogical order.<div class="how-they-did"><strong>How Nate Did It:</strong> He started with applications (karate club, image segmentation), moved to formalism and the failure of modularity, introduced lambda CC, and returned to applications (the cat picture) to show the framework's flexibility and practical value.</div></div></details>
+                <details class="lesson"><summary>4. The Humanising Anecdote — Node Number Nine</summary><div class="lesson-content"><strong>The Lesson:</strong> In highly formal presentations, one humanising detail embedded within the technical material can transform how an audience relates to the formalism. It signals that the mathematics is grounded in phenomena that matter.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate told the story of Node 9 in the karate club network, who stayed with the instructor because he was three weeks away from earning his karate black belt. This showed the graph captured real human social texture, including irrational choices.</div></div></details>
+                <details class="lesson"><summary>5. Signalling What You Are Omitting — and Why</summary><div class="lesson-content"><strong>The Lesson:</strong> Explicitly naming what you are leaving out — and signalling that it exists and matters — respects the audience's intelligence. It demonstrates deliberate curatorial choice rather than simply running out of content or time.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate explicitly told the audience what he was not going to cover (e.g., approximation algorithms) and why, ensuring they knew the omissions were deliberate and that more material existed beyond the presentation.</div></div></details>
+                <details class="lesson"><summary>6. The "Choose Your Own Adventure"</summary><div class="lesson-content"><strong>The Lesson:</strong> When a time constraint prevents covering two important directions, making the constraint visible and handing the choice to your audience creates genuine investment and models research judgment.<div class="how-they-did"><strong>How Nate Did It:</strong> With ten minutes left, Nate let the audience vote by a show of hands on whether to learn about choosing lambda in practice or solving the LP relaxation, promising his committee could grill him on the other during Q&A.</div></div></details>
+                <details class="lesson"><summary>7. Explaining NP-Hardness Without Jargon</summary><div class="lesson-content"><strong>The Lesson:</strong> Ground complexity results in a specific, real computational experiment with actual hardware and running times to transform an abstract classification into a felt difficulty. Make it visceral.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate explained that optimally solving modularity on a specific graph took 14 hours on a lab machine with 512GB of RAM and 28 cores, and translated "NP-hard" simply as "hard" for non-specialists.</div></div></details>
+                <details class="lesson"><summary>8. Building a Framework by Showing What It Subsumes</summary><div class="lesson-content"><strong>The Lesson:</strong> If your contribution is a generalising framework, make the subsumption structure visible as the central intellectual move. Show the before (separate objectives) and the after (a unified landscape).<div class="how-they-did"><strong>How Nate Did It:</strong> Nate took each established objective (sparse cut, cluster deletion, modularity), showed the mathematical derivation connecting it to lambda CC, and produced a single diagram showing where all objectives fit within the new unified landscape.</div></div></details>
+                <details class="lesson"><summary>9. The Favourite Figure — Named and Motivated</summary><div class="lesson-content"><strong>The Lesson:</strong> Naming your favourite result — and explaining specifically why it is your favourite — directs audience attention and communicates your own intellectual hierarchy within the work.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate explicitly named his favourite figure, which showed that different algorithms achieve their best performance at different values of lambda, reframing an open practical question as a solvable mathematical one.</div></div></details>
+                <details class="lesson"><summary>10. The Closing Statement as a Genuine Takeaway</summary><div class="lesson-content"><strong>The Lesson:</strong> Every technical presentation should have one sentence that a non-specialist can take home and repeat accurately. Identify this sentence in advance and build a visual demonstration of it.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate ended with the quotable statement, "there is in fact more than one way to cluster a cat," supported by a visual demonstration of the cat picture segmented at different lambda values.</div></div></details>
+                <details class="lesson"><summary>11. Mathematical Accessibility — Multiple Levels Simultaneously</summary><div class="lesson-content"><strong>The Lesson:</strong> Mathematical accessibility is achieved by accompanying every formal statement with an immediate translation into what it means. Specialists receive the formalism; non-specialists receive the meaning. Neither group should have to wait.<div class="how-they-did"><strong>How Nate Did It:</strong> Nate consistently provided both a formal mathematical statement and an informal translation within the same sentence, such as translating the approximation ratio into "making at most 2.06 times the minimum number of mistakes".</div></div></details>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Area</th><th>What Nate Did</th><th>Key Takeaway</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Advisor framing</strong></td><td>Geographic distance as metaphor for intellectual reach</td><td>Introductions should characterise, not just catalogue</td></tr>
+                            <tr><td><strong>Terminology</strong></td><td>Cleared the "graph vs. plot" confusion immediately</td><td>Address vocabulary divergence before it causes disengagement</td></tr>
+                            <tr><td><strong>Structure</strong></td><td>Applications → Formalism → New Framework → Applications</td><td>Motivate the formalism before presenting it</td></tr>
+                            <tr><td><strong>Humanising detail</strong></td><td>Node 9's karate black belt</td><td>One human detail per section makes formalism feel grounded</td></tr>
+                            <tr><td><strong>Omissions</strong></td><td>Explicitly named what was being skipped and why</td><td>Deliberate omission is better than silent gaps</td></tr>
+                            <tr><td><strong>Audience vote</strong></td><td>"Choose your own adventure" for the final direction</td><td>Transparency about constraints can become a pedagogical strength</td></tr>
+                            <tr><td><strong>Complexity</strong></td><td>14 hours on 512GB RAM machine — "translate NP-hard as hard"</td><td>Ground complexity results in empirical experience</td></tr>
+                            <tr><td><strong>Unification</strong></td><td>Showed lambda CC subsumes sparse cut, cluster deletion, modularity</td><td>A generalising framework needs a before-and-after structure</td></tr>
+                            <tr><td><strong>Favourite figure</strong></td><td>Named it; explained why</td><td>Your intellectual hierarchy within the work is information the audience needs</td></tr>
+                            <tr><td><strong>Closing statement</strong></td><td>"More than one way to cluster a cat"</td><td>Every technical talk needs one sentence an audience can repeat accurately</td></tr>
+                            <tr><td><strong>Mathematical levels</strong></td><td>Formal statement + immediate plain-language translation</td><td>Accessibility means accompanying formalism, not replacing it</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- TAB 3: Synthesis & Principles -->
+    <section id="synthesis" class="tab-content">
+        <h2 style="margin-bottom: 1.5rem; color: var(--primary);">Synthesis of 10 Successful Defenses</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-light);">Cross-cutting principles distilled from observing the most effective doctoral candidates across all disciplines.</p>
+        
+        <div class="grid-3">
+            <div class="card principle-card">
+                <span class="principle-icon">🧠</span>
+                <h3>Depth Over Fluency</h3>
+                <p>The best candidates spoke from genuine understanding, not rehearsed answers. This is produced by years of living inside the research, not weeks of prep. Examiners can instantly tell the difference between memorized scripts and deep, flexible comprehension.</p>
+            </div>
+            <div class="card principle-card">
+                <span class="principle-icon">⚖️</span>
+                <h3>Honest About Limits</h3>
+                <p>Intellectual honesty at the level of detail is not weakness. Acknowledging precisely where work is strong, uncertain, or incomplete distinguishes a researcher from a student. Conceding a minor flaw builds massive credibility for your major claims.</p>
+            </div>
+            <div class="card principle-card">
+                <span class="principle-icon">🗣️</span>
+                <h3>Two Registers Simultaneously</h3>
+                <p>The most memorable presentations held a precise technical register for specialists and a human register for everyone, knowing whose life the research touches. They never sacrificed rigor for accessibility, but always provided both.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h3>📌 The Defense Lifecycle: What Matters Most</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Phase</th><th>Core Strategy</th><th>Exemplar Tactic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Opening</strong></td><td>Establish relevance and scope immediately.</td><td>Use a sustained analogy or personal motivation before diving into data.</td></tr>
+                        <tr><td><strong>Structure</strong></td><td>Organize by scientific questions, not administrative chapters.</td><td>Show how each study was necessitated by the previous one.</td></tr>
+                        <tr><td><strong>Communication</strong></td><td>Translate formalism into plain language instantly.</td><td>"Before this equation scares you, here is what it means in plain English..."</td></tr>
+                        <tr><td><strong>Contribution</strong></td><td>Map findings to specific, named gaps in the literature.</td><td>Avoid "no one has done this"; explain <em>why</em> the gap mattered.</td></tr>
+                        <tr><td><strong>Results</strong></td><td>Treat null or negative results as genuine contributions.</td><td>Show how a failed hypothesis closes a direction and motivates new methodology.</td></tr>
+                        <tr><td><strong>Q&A</strong></td><td>Use the REBA protocol (Restate, Evidence, Bridge, Ask).</td><td>Deploy scripted pauses. Distinguish minimal claims from overreaching ones.</td></tr>
+                        <tr><td><strong>Future Work</strong></td><td>Frame as natural outgrowths, not wishlists.</td><td>Connect to live policy, industry movements, or active humanitarian stakes.</td></tr>
+                        <tr><td><strong>Personal</strong></td><td>Keep context in acknowledgments, not as scientific excuses.</td><td>Name genuine difficulty with gratitude; let the science stand on its own evidence.</td></tr>
+                        <tr><td><strong>Format</strong></td><td>Adapt to the specific institutional format (e.g., European opponent).</td><td>Prepare for extended adversarial exchange on your most vulnerable central claim.</td></tr>
+                        <tr><td><strong>Closing</strong></td><td>End on invitation, not conclusion.</td><td>A brief, topically connected remark that signals readiness to engage in dialogue.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 4: Common Blunders -->
+    <section id="blunders" class="tab-content">
+        <h2 style="margin-bottom: 1.5rem; color: var(--primary);">12 Common Viva Voce Blunders & How to Avoid Them</h2>
+        
+        <details class="lesson">
+            <summary>1) Not re-reading the thesis after submission</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Candidates mentally step away post-submission. Examiners notice the disconnect between text and spoken account.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Schedule a full cover-to-cover re-read within the first week post-submission. Create a one-page summary and keep your annotated copy on the table as a navigation map.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>2) Skipping the mock viva</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>No real-time rehearsal means candidates cannot discover unanswerable questions or pressure performance flaws.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Arrange ≥1 formal mock viva (2+ participants, ≥1 hour, realistic setting). Record and review verbal habits and non-verbal cues.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>3) Misunderstanding the viva's purpose</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Framing it as a quiz, friendly chat, or hostile interrogation leads to underpreparation or paralyzing anxiety.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Reframe explicitly: it's an active scholarly opportunity, not a ritual. Read institutional regulations and attend a peer's viva if permitted.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>4) Reading from slides during the opening</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Dense text read aloud breaks eye contact, signals lack of mastery, and destroys scholarly authority.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Treat slides as props, not scripts. 1 idea/slide, visuals > text. Move full sentences to spoken notes.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>5) Summarising instead of presenting the argument</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Chapter-by-chapter replay wastes the only performance opportunity to demonstrate scholarly authority.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Follow the 5-node arc: Context → Gap → Response → Evidence → Contribution. Bookend with one sentence stating your core contribution.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>6) Hiding or minimising limitations</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Avoidance signals scholarly immaturity. Examiners expect limitations and want to see how you frame boundaries.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>3-step reframe: (1) Name clearly. (2) Justify design decision. (3) Identify future inquiry openings. Frame as boundary conditions, not failures.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>7) Answering the words, not the question</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Latching onto keywords bypasses the actual question, making candidates appear evasive.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Use REBA: <strong>R</strong>estate → <strong>E</strong>vidence anchor → <strong>B</strong>ridge back → <strong>A</strong>sk if needed. Restating buys processing time.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>8) Cannot defend methodology under scrutiny</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Describing what was done without justifying why (ontology, design, instruments, alternatives).</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Map the chain: Ontology → Epistemology → Design → Data → Analysis → Findings. Prepare "why this and not that" statements.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>9) Over-claiming or under-claiming findings</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Asserting "proof"/universal generalisation OR over-hedging until contribution vanishes.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Calibrate: Findings = "The data indicate..."; Conclusions = "This suggests..."; Contributions = "This study contributes by...". Never use "proves" for bounded samples.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>10) Going silent or freezing on a hard question</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Freezing or blanking signals inability to think under pressure.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Deploy scripted pause: "That is an interesting question — let me think for a moment." If unknown: "That falls slightly outside the immediate scope... Based on what I know, I would suggest..."</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>11) Excessive deference — refusing to disagree</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Unwillingness to correct misreadings reads as absence of scholarly conviction.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Rehearse evidence-based disagreement: "With respect, I would read my data differently — in Chapter 4 I show that..." Distinguish deference from intellectual humility.</p>
+            </div>
+        </details>
+        <details class="lesson">
+            <summary>12) Rambling — losing the thread of an answer</summary>
+            <div class="lesson-content">
+                <span class="blunder-tag tag-red">What Goes Wrong</span>
+                <p>Starting well then drifting into tangents signals poor communication and creates new vulnerabilities.</p>
+                <span class="blunder-tag tag-green">How to Handle</span>
+                <p>Apply REBA discipline: complete the Bridge Back, then stop. Use verbal signposting: "I want to make three points here..." Practise brief answers.</p>
+            </div>
+        </details>
+    </section>
+
+    <!-- TAB 5: Action Plan -->
+    <section id="actionplan" class="tab-content">
+        <h2 style="margin-bottom: 1.5rem; color: var(--primary);">The Quadrant Action Plan</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-light);">A structured timeline mapping specific preparation tasks to each of the four quadrants across three critical phases.</p>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Quadrant</th>
+                        <th style="width: 26%;">🔵 This Week</th>
+                        <th style="width: 26%;">🌙 The Day Before</th>
+                        <th style="width: 28%;">⚡ During the Defense</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Q1 · Psychological</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">The Inner Game</span></td>
+                        <td>Write your <strong>Scholar's Manifesto</strong> (Who are you choosing to be in that room?).</td>
+                        <td>Read your Scholar's Manifesto aloud 3×.</td>
+                        <td>Silent affirmation of your Scholar's Manifesto before entering.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q2 · Relational</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Strategic Empathy</span></td>
+                        <td>Research each examiner's recent work; identify 2–3 connection points.</td>
+                        <td>Review your 2–3 examiner connection points.</td>
+                        <td>Reference examiner work naturally when relevant.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q3 · Embodied</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Self-Regulation</span></td>
+                        <td>Record yourself answering: "What is your core contribution?" Review for tempo.</td>
+                        <td>Practice power poses and breathing exercises.</td>
+                        <td>Monitor tempo; use strategic pauses.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q4 · Interactive</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Scholarly Exchange</span></td>
+                        <td>Conduct ≥2 mock vivas with interruptions and curveballs.</td>
+                        <td>Prepare 3 "bridge phrases" for difficult questions.</td>
+                        <td>Use "Yes, and…" instead of "But…" to build collaborative dialogue.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1px solid #bae6fd;">
+            <h3>💡 Golden Rules for the Room</h3>
+            <ul style="list-style: none; margin-top: 1rem;">
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">★</span>
+                    <strong>Partial honesty beats overreach.</strong> It is better to admit a boundary than to fabricate an answer.
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">★</span>
+                    <strong>The defense is a thinking exercise.</strong> Show your reasoning. Say "That connects to..." to synthesize new input.
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">★</span>
+                    <strong>Humanity and rigor are not in conflict.</strong> Appropriate warmth, self-awareness, and occasional lightness make a dense examination more bearable.
+                </li>
+                <li style="padding-left: 1.5rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">★</span>
+                    <strong>You are the expert.</strong> You have spent more time thinking about this specific niche than anyone else in the room. Own that authority gracefully.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- TAB 6: About -->
+    <section id="about" class="tab-content">
+        <h2 style="margin-bottom: 1.5rem; color: var(--primary);">About This Portal</h2>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3>🎯 Our Mission</h3>
+            <p>The Thesis Defense Preparation Portal is an interactive, evidence-based dashboard designed to empower doctoral candidates as they prepare for their viva voce (thesis defense). By synthesizing pedagogical research, viva examination frameworks, and detailed observations from <strong>10 successful, real-world PhD defenses</strong> across diverse disciplines, this portal transforms abstract anxiety into actionable, structured preparation.</p>
+        </div>
+
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">What's Inside</h3>
+        <div class="grid-2" style="margin-bottom: 2rem;">
+            <div class="card">
+                <h3>🧠 4-Quadrant Matrix</h3>
+                <p>A holistic preparation framework dividing viva readiness into Psychological, Relational, Embodied, and Interactive dimensions. Includes synergy combinations and imbalance corrections.</p>
+            </div>
+            <div class="card">
+                <h3>🎓 10 Real-World Case Studies</h3>
+                <p>Deep-dive breakdowns of actual defenses (Operations Research, Physics, Philosophy, AI, Qualitative, Quantitative, etc.), complete with direct YouTube links, detailed lesson accordions, and summary tables.</p>
+            </div>
+            <div class="card">
+                <h3>⚖️ Synthesis & Principles</h3>
+                <p>Cross-cutting wisdom distilled from all 10 defenses, highlighting the core principles (Depth over Fluency, Honest About Limits, Two Registers Simultaneously) and the Defense Lifecycle.</p>
+            </div>
+            <div class="card">
+                <h3>⚠️ 12 Common Blunders</h3>
+                <p>An interactive guide to the most frequent viva pitfalls (e.g., skipping mock vivas, rambling, excessive deference), complete with evidence-based "How to Handle" protocols like REBA.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem; background: #f8fafc;">
+            <h3>🚀 Quick-Start Guide: How to Use This Portal</h3>
+            <div style="margin-top: 1rem;">
+                <div class="step-card" style="margin-bottom: 1.5rem;">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong style="color: var(--primary);">Start with the Action Plan</strong>
+                        <p style="margin: 0; color: var(--text-light);">Go to the "Action Plan" tab to map out your preparation timeline across the 4 Quadrants for "This Week", "The Day Before", and "During the Defense".</p>
+                    </div>
+                </div>
+                <div class="step-card" style="margin-bottom: 1.5rem;">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong style="color: var(--primary);">Find Your Discipline Match</strong>
+                        <p style="margin: 0; color: var(--text-light);">Navigate to "Case Studies" and select a candidate whose field or challenge mirrors yours. Watch their YouTube defense, then expand the accordions to read the granular "How They Did It" breakdowns.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong style="color: var(--primary);">Stress-Test with the Blunders Tab</strong>
+                        <p style="margin: 0; color: var(--text-light);">Review the "12 Common Blunders" to identify your personal vulnerabilities. Use the provided protocols (like the REBA listening technique) during your mock vivas.</p>
+                    </div>
+                </div>
+            </div can>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1px solid #fed7aa;">
+            <h3>📜 Credits & Academic Disclaimer</h3>
+            <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">
+                <strong>Sources:</strong> This portal synthesizes insights from observed PhD thesis defenses (Chen Peng, Amrita, Beth Karlin, Lucy Lai, Frank van Caspel, Jenard Moore, Meredith Thomas, Maryna Averkyna, Natasha Jaques, Nate Veldt), the Four Quadrants of Viva Preparation Matrix, and established viva examination research (e.g., Cortazzi & Jin, Harding, Theo & Hambulo, Trafford & Leshem).
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0;">
+                <strong>Disclaimer:</strong> This portal is intended for academic preparation and pedagogical guidance only. Institutional regulations, defense formats (e.g., European opponent vs. US committee), and disciplinary norms vary widely. Always prioritize your specific university guidelines and your supervisor's advice.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Interactive Insights Guide is developed by <a href="https://www.linkedin.com/in/cokyfauzialfi" target="_blank">Coky Fauzi Alfi, PhD</a> © 2024. Synthesized from academic viva research, pedagogical frameworks, and 10 observed successful PhD defenses.</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">For academic preparation use only.</p>
+</footer>
+
+<script>
+    // Tab switching logic for main navigation
+    function openTab(evt, tabName) {
+        var i, tabContent, navTabs;
+        tabContent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].classList.remove("active");
+        }
+        navTabs = document.getElementsByClassName("nav-tabs")[0].getElementsByTagName("li");
+        for (i = 0; i < navTabs.length; i++) {
+            navTabs[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Tab switching logic for Case Studies
+    function openCase(evt, caseName) {
+        var i, caseContent, caseBtns;
+        caseContent = document.getElementsByClassName("case-content");
+        for (i = 0; i < caseContent.length; i++) {
+            caseContent[i].classList.remove("active");
+        }
+        caseBtns = document.getElementsByClassName("case-btn");
+        for (i = 0; i < caseBtns.length; i++) {
+            caseBtns[i].classList.remove("active");
+        }
+        document.getElementById(caseName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
